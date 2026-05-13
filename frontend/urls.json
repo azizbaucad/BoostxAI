@@ -1,0 +1,18 @@
+[
+  {"url": "http://localhost:3000/", "type": "frontend"},
+  {"url": "http://localhost:3000/login", "type": "frontend"},
+  {"url": "http://localhost:3000/signup", "type": "frontend"},
+  {"url": "http://localhost:3000/forgot-password", "type": "frontend"},
+  {"url": "http://localhost:3000/reset-password", "type": "frontend"},
+  {"url": "http://localhost:3000/onboarding", "type": "frontend"},
+  {"url": "http://localhost:3000/verify-email", "type": "frontend"},
+  {"url": "http://localhost:3000/analytics", "type": "frontend"},
+  {"url": "http://localhost:3000/billing", "type": "frontend"},
+  {"url": "http://localhost:3000/calendar", "type": "frontend"},
+  {"url": "http://localhost:3000/content", "type": "frontend"},
+  {"url": "http://localhost:3000/dashboard", "type": "frontend"},
+  {"url": "http://localhost:3000/settings/brand-voice", "type": "frontend"},
+  {"url": "http://localhost:3000/team", "type": "frontend"},
+  {"url": "http://localhost:3000/viral-predictor", "type": "frontend"},
+  {"url": "http://localhost:3000/offline", "type": "frontend"}
+]

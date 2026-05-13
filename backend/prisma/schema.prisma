@@ -1,0 +1,686 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("NEON_DATABASE_URL")
+  directUrl = env("NEON_DIRECT_DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum UserRole {
+  OWNER
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum Plan {
+  FREE
+  STARTER
+  PRO
+  ENTERPRISE
+}
+
+enum ContentStatus {
+  DRAFT
+  GENERATING
+  READY
+  REVIEW
+  APPROVED
+  SCHEDULED
+  PUBLISHING
+  PUBLISHED
+  FAILED
+  ARCHIVED
+}
+
+enum ContentType {
+  TWEET
+  THREAD
+  REPLY
+  QUOTE
+}
+
+enum BrandSafetyLevel {
+  SAFE
+  CAUTION
+  BLOCKED
+}
+
+enum QueueJobStatus {
+  PENDING
+  ACTIVE
+  COMPLETED
+  FAILED
+  DELAYED
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  INCOMPLETE
+  INCOMPLETE_EXPIRED
+  PAUSED
+}
+
+enum CreditOperation {
+  GRANT
+  CONSUME
+  REFUND
+  EXPIRE
+}
+
+enum WaitlistStatus {
+  PENDING
+  INVITED
+  REGISTERED
+  REJECTED
+}
+
+enum FeatureFlagType {
+  BOOLEAN
+  PERCENTAGE
+  ALLOWLIST
+}
+
+// ─── Organization (tenant root) ──────────────────────────────────────────────
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  plan      Plan     @default(FREE)
+  logoUrl   String?
+  xApiKeys  Json?    @map("x_api_keys")
+  settings  Json     @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Content quotas (reset monthly by invoice.paid webhook)
+  monthlyContentLimit  Int      @default(10)
+  contentUsedThisMonth Int      @default(0)
+  quotaResetAt         DateTime @default(now())
+
+  // Stripe billing — set by webhook handlers
+  stripeCustomerId     String?             @unique @map("stripe_customer_id")
+  stripeSubscriptionId String?             @unique @map("stripe_subscription_id")
+  subscriptionStatus   SubscriptionStatus?
+  currentPeriodEnd     DateTime?
+
+  // AI credits — ledger tracked in CreditLedger
+  aiCreditsBalance Int @default(0)
+  aiCreditsUsed    Int @default(0)
+
+  // Relations
+  members       OrganizationMember[]
+  brands        Brand[]
+  invites       Invite[]
+  subscriptions Subscription[]
+  creditLedger  CreditLedger[]
+  inviteCodes   InviteCode[]
+  orgXAccounts     OrgXAccount[]
+  outboundWebhooks OutboundWebhook[]
+
+  @@index([slug])
+  @@index([stripeCustomerId])
+}
+
+model OrganizationMember {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  role           UserRole @default(EDITOR)
+  joinedAt       DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([organizationId])
+  @@index([userId])
+}
+
+// ─── User ────────────────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String?
+  name          String?
+  avatarUrl     String?
+  emailVerified Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  lastLoginAt   DateTime?
+
+  // Relations
+  memberships     OrganizationMember[]
+  xAccounts       XAccount[]
+  sessions        Session[]
+  auditLogs       AuditLog[]
+  createdContent  Content[]       @relation("ContentCreatedBy")
+  approvedContent Content[]       @relation("ContentApprovedBy")
+  contentReviews  ContentReview[]
+  inviteCodesCreated InviteCode[] @relation("InviteCodeCreatedBy")
+  inviteCodesUsed InviteCode?     @relation("InviteCodeUsedBy")
+  passwordResetTokens    PasswordResetToken[]
+  emailVerificationTokens EmailVerificationToken[]
+  referralsGiven         Referral[]              @relation("ReferralsGiven")
+  referralsReceived      Referral?               @relation("ReferralsReceived")
+
+  @@index([email])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  refreshToken String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  ipAddress    String?
+  userAgent    String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([refreshToken])
+}
+
+model Invite {
+  id             String    @id @default(cuid())
+  organizationId String
+  email          String
+  role           UserRole  @default(EDITOR)
+  token          String    @unique @default(cuid())
+  expiresAt      DateTime
+  acceptedAt     DateTime?
+  createdAt      DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([organizationId])
+}
+
+// ─── Brand ───────────────────────────────────────────────────────────────────
+
+model Brand {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  handle         String?
+  industry       String?
+  logoUrl        String?
+  colorPrimary   String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  brandVoice     BrandVoice?
+  xAccount       XAccount?
+  contents       Content[]
+  scheduledPosts ScheduledPost[]
+  analytics      AnalyticsEntry[]
+  safetyRules    BrandSafetyRule[]
+
+  @@index([organizationId])
+  @@index([organizationId, isActive])
+}
+
+model BrandVoice {
+  id           String   @id @default(cuid())
+  brandId      String   @unique
+  tone         String   @default("professional")
+  personality  String[]
+  keywords     String[]
+  forbidden    String[]
+  examples     String[]
+  language     String   @default("fr")
+  systemPrompt String?
+  updatedAt    DateTime @updatedAt
+
+  brand Brand @relation(fields: [brandId], references: [id], onDelete: Cascade)
+}
+
+model XAccount {
+  id             String    @id @default(cuid())
+  userId         String
+  brandId        String?   @unique
+  xUserId        String    @unique
+  xUsername      String
+  xName          String?
+  xAvatarUrl     String?
+  accessTokenEnc String    @map("access_token_enc")
+  refreshTokenEnc String?  @map("refresh_token_enc")
+  tokenExpiresAt DateTime?
+  scope          String[]
+  connectedAt    DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  brand Brand? @relation(fields: [brandId], references: [id])
+
+  @@index([userId])
+  @@index([xUserId])
+}
+
+// ─── Content ─────────────────────────────────────────────────────────────────
+
+model Content {
+  id           String            @id @default(cuid())
+  brandId      String
+  createdById  String?
+  approvedById String?
+  type         ContentType       @default(TWEET)
+  status       ContentStatus     @default(DRAFT)
+  prompt       String?
+
+  rawText  String?
+  finalText String?
+  thread   Json?    // Array of tweet strings for THREAD type
+  variants Json?    // Alternative generated versions
+
+  hashtags  String[]
+  mediaUrls String[]
+
+  viralScore  Int?
+  safetyLevel BrandSafetyLevel?
+  safetyFlags String[]
+  aiModel     String?
+  tokensUsed  Int?
+
+  generatedAt DateTime?
+  scheduledAt DateTime? // Denormalized for fast calendar queries
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  xPostId  String?
+  xPostUrl String?
+
+  brand         Brand            @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  createdBy     User?            @relation("ContentCreatedBy", fields: [createdById], references: [id])
+  approvedBy    User?            @relation("ContentApprovedBy", fields: [approvedById], references: [id])
+  scheduledPost ScheduledPost?
+  analytics     AnalyticsEntry[]
+  viralScores   ViralScore[]
+  review        ContentReview?
+
+  @@index([brandId])
+  @@index([brandId, status])
+  @@index([status, createdAt])
+  @@index([brandId, scheduledAt])
+}
+
+model ScheduledPost {
+  id          String         @id @default(cuid())
+  contentId   String         @unique
+  brandId     String
+  scheduledAt DateTime
+  status      QueueJobStatus @default(PENDING)
+  jobId       String?
+  attempts    Int            @default(0)
+  lastError   String?
+  publishedAt DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  brand   Brand   @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  @@index([brandId])
+  @@index([scheduledAt, status])
+}
+
+// ─── Analytics ───────────────────────────────────────────────────────────────
+
+model AnalyticsEntry {
+  id            String   @id @default(cuid())
+  brandId       String
+  contentId     String?
+  date          DateTime @db.Date
+  impressions   Int      @default(0)
+  reach         Int      @default(0)
+  engagements   Int      @default(0)
+  likes         Int      @default(0)
+  retweets      Int      @default(0)
+  replies       Int      @default(0)
+  clicks        Int      @default(0)
+  profileVisits Int      @default(0)
+  followerCount Int      @default(0)
+  engagementRate Float   @default(0)
+  syncedAt      DateTime @default(now())
+
+  brand   Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  content Content? @relation(fields: [contentId], references: [id])
+
+  @@unique([brandId, date, contentId])
+  @@index([brandId, date])
+  @@index([contentId])
+}
+
+// ─── Viral Score ─────────────────────────────────────────────────────────────
+
+model ViralScore {
+  id              String   @id @default(cuid())
+  contentId       String
+  totalScore      Int
+  hookScore       Int
+  emotionScore    Int
+  trendScore      Int
+  brandVoiceScore Int
+  clarityScore    Int
+  ctaScore        Int
+  timingScore     Int
+  audienceScore   Int
+  breakdown       Json
+  recommendations Json
+  calculatedAt    DateTime @default(now())
+
+  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@index([contentId])
+}
+
+// ─── Brand Safety ────────────────────────────────────────────────────────────
+
+model BrandSafetyRule {
+  id          String   @id @default(cuid())
+  brandId     String
+  type        String   // toxicity|brand_guideline|legal|competitive|cultural
+  pattern     String
+  severity    String   @default("medium")
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  brand Brand @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  @@index([brandId])
+}
+
+// ─── Audit Log ───────────────────────────────────────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  resource   String
+  resourceId String?
+  metadata   Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([resource, resourceId])
+  @@index([createdAt])
+}
+
+// ─── Billing & Subscriptions ─────────────────────────────────────────────────
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  organizationId     String
+  stripeSubId        String             @unique @map("stripe_sub_id")
+  stripePriceId      String             @map("stripe_price_id")
+  plan               Plan
+  status             SubscriptionStatus
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  cancelAtPeriodEnd  Boolean            @default(false)
+  canceledAt         DateTime?
+  trialStart         DateTime?
+  trialEnd           DateTime?
+  metadata           Json?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([stripeSubId])
+  @@index([organizationId, status])
+}
+
+model CreditLedger {
+  id             String          @id @default(cuid())
+  organizationId String
+  operation      CreditOperation
+  amount         Int
+  balanceAfter   Int
+  description    String?
+  metadata       Json?
+  createdAt      DateTime        @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([organizationId, createdAt])
+}
+
+// ─── Content Workflow ─────────────────────────────────────────────────────────
+
+model ContentReview {
+  id         String   @id @default(cuid())
+  contentId  String   @unique
+  reviewerId String
+  status     String   // PENDING|APPROVED|REJECTED
+  comment    String?
+  reviewedAt DateTime @default(now())
+
+  content  Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  reviewer User    @relation(fields: [reviewerId], references: [id])
+
+  @@index([contentId])
+  @@index([reviewerId])
+}
+
+// ─── Beta / Waitlist ──────────────────────────────────────────────────────────
+
+model Waitlist {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  firstName    String?
+  lastName     String?
+  company      String?
+  useCase      String?
+  referralCode String?
+  status       WaitlistStatus @default(PENDING)
+  position     Int            @default(0)
+  invitedAt    DateTime?
+  registeredAt DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  inviteCodes BetaInviteCode[]
+
+  @@index([status])
+  @@index([email])
+}
+
+model BetaInviteCode {
+  id          String    @id @default(cuid())
+  code        String    @unique @default(cuid())
+  email       String?
+  waitlistId  String?
+  usedAt      DateTime?
+  usedByEmail String?
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+
+  waitlist Waitlist? @relation(fields: [waitlistId], references: [id])
+
+  @@index([code])
+  @@index([email])
+}
+
+// ─── Team Invite Codes ────────────────────────────────────────────────────────
+
+model InviteCode {
+  id             String    @id @default(cuid())
+  code           String    @unique @default(cuid())
+  organizationId String
+  createdById    String
+  usedById       String?   @unique
+  email          String?
+  role           UserRole  @default(EDITOR)
+  expiresAt      DateTime
+  usedAt         DateTime?
+  createdAt      DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User         @relation("InviteCodeCreatedBy", fields: [createdById], references: [id])
+  usedBy       User?        @relation("InviteCodeUsedBy", fields: [usedById], references: [id])
+
+  @@index([code])
+  @@index([organizationId])
+}
+
+// ─── Password Reset & Email Verification ─────────────────────────────────────
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  token     String    @unique @default(cuid())
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(cuid())
+  userId    String
+  token     String    @unique @default(cuid())
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+}
+
+// ─── Org-level X Accounts (multi-account pool) ────────────────────────────────
+
+model OrgXAccount {
+  id              String    @id @default(cuid())
+  organizationId  String
+  xAccountId      String    @map("x_account_id")
+  xUsername       String
+  xDisplayName    String?
+  xAvatarUrl      String?
+  label           String?
+  isDefault       Boolean   @default(false)
+  accessTokenEnc  String    @map("access_token_enc")
+  refreshTokenEnc String?   @map("refresh_token_enc")
+  tokenExpiresAt  DateTime?
+  scope           String[]
+  connectedAt     DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, xAccountId])
+  @@index([organizationId])
+  @@index([organizationId, isDefault])
+}
+
+// ─── Outbound Webhooks (Zapier / Make / custom) ───────────────────────────────
+
+enum OutboundWebhookEvent {
+  CONTENT_PUBLISHED
+  CONTENT_GENERATED
+  VIRAL_SCORE_HIGH
+  INVOICE_PAID
+  TEAM_MEMBER_JOINED
+}
+
+model OutboundWebhook {
+  id             String                  @id @default(cuid())
+  organizationId String
+  name           String
+  url            String
+  events         OutboundWebhookEvent[]
+  secret         String                  // Used for HMAC-SHA256 signature header
+  isActive       Boolean                 @default(true)
+  failureCount   Int                     @default(0)
+  lastTriggeredAt DateTime?
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  deliveries   WebhookDelivery[]
+
+  @@index([organizationId])
+  @@index([organizationId, isActive])
+}
+
+model WebhookDelivery {
+  id         String   @id @default(cuid())
+  webhookId  String
+  event      String
+  payload    Json
+  statusCode Int?
+  response   String?
+  success    Boolean  @default(false)
+  duration   Int?     // ms
+  attemptedAt DateTime @default(now())
+
+  webhook OutboundWebhook @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+
+  @@index([webhookId])
+  @@index([webhookId, success])
+}
+
+// ─── Referral Program ─────────────────────────────────────────────────────────
+
+model Referral {
+  id           String    @id @default(cuid())
+  referrerId   String    // User who referred
+  referredId   String?   @unique // User who was referred — @unique enforces one referral per user
+  code         String    @unique @default(cuid())
+  status       String    @default("PENDING") // PENDING | CONVERTED | REWARDED
+  reward       Int       @default(0)         // AI credits granted on conversion
+  convertedAt  DateTime?
+  rewardedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  referrer User  @relation("ReferralsGiven", fields: [referrerId], references: [id])
+  referred User? @relation("ReferralsReceived", fields: [referredId], references: [id])
+
+  @@index([referrerId])
+  @@index([code])
+}
+
+// ─── Feature Flags ────────────────────────────────────────────────────────────
+
+model FeatureFlag {
+  id          String          @id @default(cuid())
+  key         String          @unique
+  name        String
+  description String?
+  type        FeatureFlagType @default(BOOLEAN)
+  enabled     Boolean         @default(false)
+  percentage  Int?
+  allowlist   String[]
+  metadata    Json?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([key])
+}

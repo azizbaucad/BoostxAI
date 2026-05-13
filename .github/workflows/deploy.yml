@@ -1,0 +1,57 @@
+name: Deploy BoostxAI to VPS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Create Backend .env
+        run: |
+          echo "NODE_ENV=production" > backend/.env
+          echo "DATABASE_URL=${{ secrets.NEON_DATABASE_URL }}" >> backend/.env
+          echo "DIRECT_DATABASE_URL=${{ secrets.NEON_DIRECT_DATABASE_URL }}" >> backend/.env
+          echo "REDIS_URL=${{ secrets.REDIS_URL }}" >> backend/.env
+          echo "JWT_SECRET=${{ secrets.JWT_SECRET }}" >> backend/.env
+          echo "JWT_REFRESH_SECRET=${{ secrets.JWT_REFRESH_SECRET }}" >> backend/.env
+          echo "X_API_KEY=${{ secrets.X_API_KEY }}" >> backend/.env
+          echo "X_API_SECRET=${{ secrets.X_API_SECRET }}" >> backend/.env
+          echo "X_BEARER_TOKEN=${{ secrets.X_BEARER_TOKEN }}" >> backend/.env
+          echo "X_CLIENT_ID=${{ secrets.X_CLIENT_ID }}" >> backend/.env
+          echo "X_CLIENT_SECRET=${{ secrets.X_CLIENT_SECRET }}" >> backend/.env
+          echo "ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}" >> backend/.env
+          echo "ENCRYPTION_KEY=${{ secrets.ENCRYPTION_KEY }}" >> backend/.env
+          echo "STRIPE_SECRET_KEY=${{ secrets.STRIPE_SECRET_KEY }}" >> backend/.env
+          echo "STRIPE_PUBLISHABLE_KEY=${{ secrets.STRIPE_PUBLISHABLE_KEY }}" >> backend/.env
+          echo "STRIPE_WEBHOOK_SECRET=${{ secrets.STRIPE_WEBHOOK_SECRET }}" >> backend/.env
+          echo "SENTRY_DSN=${{ secrets.SENTRY_DSN }}" >> backend/.env
+          echo "FRONTEND_URL=${{ secrets.NEXT_PUBLIC_APP_URL }}" >> backend/.env
+          echo "APP_URL=${{ secrets.NEXT_PUBLIC_API_URL }}" >> backend/.env
+
+      - name: Create Frontend .env
+        run: |
+          echo "NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}" > frontend/.env
+          echo "NEXT_PUBLIC_WS_URL=${{ secrets.NEXT_PUBLIC_WS_URL }}" >> frontend/.env
+          echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}" >> frontend/.env
+          echo "NEXT_PUBLIC_APP_URL=${{ secrets.NEXT_PUBLIC_APP_URL }}" >> frontend/.env
+          echo "NEXT_PUBLIC_SENTRY_DSN=${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}" >> frontend/.env
+          echo "SENTRY_AUTH_TOKEN=${{ secrets.SENTRY_AUTH_TOKEN }}" >> frontend/.env
+          echo "SENTRY_ORG=${{ secrets.SENTRY_ORG }}" >> frontend/.env
+          echo "SENTRY_PROJECT=${{ secrets.SENTRY_PROJECT }}" >> frontend/.env
+
+      - name: Deployment
+        env:
+          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_WS_URL: ${{ secrets.NEXT_PUBLIC_WS_URL }}
+          NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+        run: |
+          # Build and relaunch the application
+          docker-compose down
+          docker-compose up -d --build

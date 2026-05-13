@@ -1,0 +1,267 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: e2e\calendar-buttons.spec.ts >> Calendar page button sanity check >> all buttons should produce some effect when clicked
+- Location: tests\e2e\calendar-buttons.spec.ts:18:7
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e5]
+        - button "Expand" [ref=e8]:
+          - img [ref=e9]
+      - navigation [ref=e11]:
+        - link "Overview" [ref=e12] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e13]
+        - link "Create content" [ref=e18] [cursor=pointer]:
+          - /url: /content
+          - img [ref=e19]
+        - link "Calendar" [ref=e22] [cursor=pointer]:
+          - /url: /calendar
+          - img [ref=e23]
+        - link "Analytics" [ref=e25] [cursor=pointer]:
+          - /url: /analytics
+          - img [ref=e26]
+        - link "Viral Predictor" [ref=e28] [cursor=pointer]:
+          - /url: /viral-predictor
+          - img [ref=e29]
+        - link "Team" [ref=e32] [cursor=pointer]:
+          - /url: /team
+          - img [ref=e33]
+        - link "Settings" [ref=e38] [cursor=pointer]:
+          - /url: /settings/brand-voice
+          - img [ref=e39]
+        - link "Billing" [ref=e42] [cursor=pointer]:
+          - /url: /billing
+          - img [ref=e43]
+      - button "Language" [ref=e47]:
+        - img [ref=e48]
+      - generic [ref=e54]: —
+    - main [ref=e55]:
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - heading "Calendrier Éditorial" [level=1] [ref=e59]:
+              - img [ref=e60]
+              - text: Calendrier Éditorial
+            - generic [ref=e62]:
+              - button "Mois précédent" [ref=e63]:
+                - img [ref=e64]
+              - button "MAI 2026" [ref=e66]
+              - button "Mois suivant" [ref=e67]:
+                - img [ref=e68]
+          - generic [ref=e70]:
+            - generic [ref=e72]: 3 planifiés
+            - generic [ref=e73]:
+              - generic [ref=e76]: published
+              - generic [ref=e79]: scheduled
+              - generic [ref=e82]: review
+              - generic [ref=e85]: draft
+            - button "Export CSV" [ref=e86]:
+              - img [ref=e87]
+              - text: Export CSV
+            - button "Planifier" [ref=e90]:
+              - img [ref=e91]
+              - text: Planifier
+        - generic [ref=e92]:
+          - generic [ref=e93]:
+            - generic [ref=e94]: LUN
+            - generic [ref=e95]: MAR
+            - generic [ref=e96]: MER
+            - generic [ref=e97]: JEU
+            - generic [ref=e98]: VEN
+            - generic [ref=e99]: SAM
+            - generic [ref=e100]: DIM
+          - generic [ref=e101]:
+            - generic [ref=e115] [cursor=pointer]:
+              - generic [ref=e116]: "1"
+              - button [ref=e117]:
+                - img [ref=e118]
+            - generic [ref=e120] [cursor=pointer]:
+              - generic [ref=e121]: "2"
+              - button [ref=e122]:
+                - img [ref=e123]
+            - generic [ref=e125] [cursor=pointer]:
+              - generic [ref=e126]: "3"
+              - button [ref=e127]:
+                - img [ref=e128]
+            - generic [ref=e130] [cursor=pointer]:
+              - generic [ref=e131]: "4"
+              - button [ref=e132]:
+                - img [ref=e133]
+            - generic [ref=e135] [cursor=pointer]:
+              - generic [ref=e136]: "5"
+              - button [ref=e137]:
+                - img [ref=e138]
+            - generic [ref=e140] [cursor=pointer]:
+              - generic [ref=e141]: "6"
+              - button [ref=e142]:
+                - img [ref=e143]
+            - generic [ref=e145] [cursor=pointer]:
+              - generic [ref=e146]: "7"
+              - button [ref=e147]:
+                - img [ref=e148]
+            - generic [ref=e150] [cursor=pointer]:
+              - generic [ref=e151]: "8"
+              - button [ref=e152]:
+                - img [ref=e153]
+            - generic [ref=e155] [cursor=pointer]:
+              - generic [ref=e156]: "9"
+              - button [ref=e157]:
+                - img [ref=e158]
+            - generic [ref=e160] [cursor=pointer]:
+              - generic [ref=e161]: "10"
+              - button [ref=e162]:
+                - img [ref=e163]
+            - generic [ref=e165] [cursor=pointer]:
+              - generic [ref=e166]: "11"
+              - button [ref=e167]:
+                - img [ref=e168]
+            - generic [ref=e170] [cursor=pointer]:
+              - generic [ref=e171]: "12"
+              - button [ref=e172]:
+                - img [ref=e173]
+            - generic [ref=e175] [cursor=pointer]:
+              - generic [ref=e176]: "13"
+              - button [ref=e177]:
+                - img [ref=e178]
+            - generic [ref=e180] [cursor=pointer]:
+              - generic [ref=e181]: "14"
+              - button [ref=e182]:
+                - img [ref=e183]
+            - generic [ref=e184] [cursor=pointer]:
+              - generic [ref=e185]:
+                - generic [ref=e186]: "15"
+                - button [ref=e187]:
+                  - img [ref=e188]
+              - generic [ref=e190]:
+                - generic [ref=e193]: 8h00
+                - text: Thread
+                - generic [ref=e194]: · 78
+            - generic [ref=e196] [cursor=pointer]:
+              - generic [ref=e197]: "16"
+              - button [ref=e198]:
+                - img [ref=e199]
+            - generic [ref=e201] [cursor=pointer]:
+              - generic [ref=e202]: "17"
+              - button [ref=e203]:
+                - img [ref=e204]
+            - generic [ref=e205] [cursor=pointer]:
+              - generic [ref=e206]:
+                - generic [ref=e207]: "18"
+                - button [ref=e208]:
+                  - img [ref=e209]
+              - generic [ref=e211]:
+                - generic [ref=e214]: 13h00
+                - text: Post
+                - generic [ref=e215]: · 84
+            - generic [ref=e217] [cursor=pointer]:
+              - generic [ref=e218]: "19"
+              - button [ref=e219]:
+                - img [ref=e220]
+            - generic [ref=e222] [cursor=pointer]:
+              - generic [ref=e223]: "20"
+              - button [ref=e224]:
+                - img [ref=e225]
+            - generic [ref=e227] [cursor=pointer]:
+              - generic [ref=e228]: "21"
+              - button [ref=e229]:
+                - img [ref=e230]
+            - generic [ref=e231] [cursor=pointer]:
+              - generic [ref=e232]:
+                - generic [ref=e233]: "22"
+                - button [ref=e234]:
+                  - img [ref=e235]
+              - generic [ref=e237]:
+                - generic [ref=e240]: 18h30
+                - text: Carrousel
+            - generic [ref=e242] [cursor=pointer]:
+              - generic [ref=e243]: "23"
+              - button [ref=e244]:
+                - img [ref=e245]
+            - generic [ref=e247] [cursor=pointer]:
+              - generic [ref=e248]: "24"
+              - button [ref=e249]:
+                - img [ref=e250]
+            - generic [ref=e251] [cursor=pointer]:
+              - generic [ref=e252]:
+                - generic [ref=e253]: "25"
+                - button [ref=e254]:
+                  - img [ref=e255]
+              - generic [ref=e256]:
+                - generic [ref=e257]:
+                  - generic [ref=e260]: 8h00
+                  - text: Post
+                - generic [ref=e261]:
+                  - generic [ref=e264]: 20h00
+                  - text: Thread
+            - generic [ref=e266] [cursor=pointer]:
+              - generic [ref=e267]: "26"
+              - button [ref=e268]:
+                - img [ref=e269]
+            - generic [ref=e271] [cursor=pointer]:
+              - generic [ref=e272]: "27"
+              - button [ref=e273]:
+                - img [ref=e274]
+            - generic [ref=e275] [cursor=pointer]:
+              - generic [ref=e276]:
+                - generic [ref=e277]: "28"
+                - button [ref=e278]:
+                  - img [ref=e279]
+              - generic [ref=e281]:
+                - generic [ref=e284]: 18h30
+                - text: Thread
+            - generic [ref=e286] [cursor=pointer]:
+              - generic [ref=e287]: "29"
+              - button [active] [ref=e288]:
+                - img [ref=e289]
+            - generic [ref=e291] [cursor=pointer]:
+              - generic [ref=e292]: "30"
+              - button [ref=e293]:
+                - img [ref=e294]
+            - generic [ref=e296] [cursor=pointer]:
+              - generic [ref=e297]: "31"
+              - button [ref=e298]:
+                - img [ref=e299]
+  - generic:
+    - generic [ref=e301]:
+      - img [ref=e302]
+      - generic [ref=e304]:
+        - paragraph [ref=e305]: Ajouter
+        - paragraph [ref=e306]: Add post not implemented yet
+      - button "Fermer" [ref=e307]:
+        - img [ref=e308]
+    - generic [ref=e312]:
+      - img [ref=e313]
+      - generic [ref=e315]:
+        - paragraph [ref=e316]: Ajouter
+        - paragraph [ref=e317]: Add post not implemented yet
+      - button "Fermer" [ref=e318]:
+        - img [ref=e319]
+    - generic [ref=e323]:
+      - img [ref=e324]
+      - generic [ref=e326]:
+        - paragraph [ref=e327]: Ajouter
+        - paragraph [ref=e328]: Add post not implemented yet
+      - button "Fermer" [ref=e329]:
+        - img [ref=e330]
+  - button "Open Next.js Dev Tools" [ref=e338] [cursor=pointer]:
+    - img [ref=e339]
+  - alert [ref=e342]
+```

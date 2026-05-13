@@ -1,0 +1,27 @@
+PROMPT / BRIEF PROJET – Plateforme IA Premium de Boost de Marque sur les Réseaux Sociaux - BoostxAI
+
+Vous êtes le fondateur d’une startup IA de niveau mondial. Votre mission est de concevoir et de lancer une plateforme SaaS ultra-premium, positionnée au même niveau technologique et commercial que xAI, Anthropic, OpenAI ou DeepMind.
+Nom de la plateforme (à confirmer) : [À définir – exemples : BoostX, ViralityAI, BrandRocket, ScaleVoice, etc.]
+Concept principal : La plateforme permet aux marques de PME, startups, scale-ups et licornes africaines et internationales (Djamo, Socium Job, Orange Sénégal, Thunes, LebFay, et des milliers d’autres) de multiplier par 10 à 100 leur visibilité et leur notoriété sur les réseaux sociaux, avec un focus prioritaire sur X (Twitter) et les plateformes émergentes.
+Les entreprises conservent 100 % de la propriété de leur marque. La plateforme, elle, apporte la technologie propriétaire d’IA de pointe qui fait décoller leur présence organique et payante de manière spectaculaire et mesurable.
+Positionnement stratégique :
+	•	Solution Premium / Enterprise-grade (pas une énième outil low-cost de social media).
+	•	Niveau technologique équivalent à Grok, Claude ou GPT-4o : modèles multimodaux propriétaires, agents IA autonomes, analyse en temps réel des tendances X, génération de contenu hyper-personnalisé et viral, optimisation algorithmique en boucle fermée.
+	•	Niveau commercial équivalent à OpenAI ou xAI : pricing haut de gamme, expérience utilisateur luxueuse, support dédié, ROI garanti et dashboard analytics digne d’une licorne.
+Cible principale :
+	•	PME africaines et francophones en forte croissance
+	•	Startups et scale-ups (Série A à Série C)
+	•	Licornes et futurs licornes (fintech, telecom, e-commerce, healthtech, edtech, etc.)
+	•	Toute entreprise qui veut passer du « visible » à « incontournable » sur X et les réseaux sociaux.
+Valeur unique (UVP) : « Vous possédez votre marque. Nous possédons la technologie qui la rend impossible à ignorer. »
+Fonctionnalités clés attendues (phase 1) :
+	1	Agent IA autonome qui analyse en temps réel le compte X de l’entreprise + son secteur + les tendances virales.
+	2	Génération et publication automatique de threads, posts, carrousels et vidéos ultra-viraux adaptés à l’algorithme X.
+	3	Stratégie de croissance organique + amplification payante intelligente (X Ads).
+	4	Dashboard analytics prédictif avec score de visibilité, reach estimé, sentiment de marque, etc.
+	5	« Viral Predictor » : IA qui évalue le potentiel viral d’un post avant publication.
+	6	Mode « Scale-up » : gestion multi-comptes, équipes, approbations et brand safety de niveau enterprise.
+	7	Intégration native X + API avancée pour futurs réseaux.
+Ton et image de marque de la plateforme : Luxe technologique, confiance absolue, performance mesurable, design futuriste et premium (comme xAI ou Anthropic). Communication en français et anglais, avec une forte identité « Made for African champions & global scale-ups ».
+Objectif du prompt : À partir de cette vision, génère [ce que vous voulez : business plan complet, pitch deck, roadmap technique 18 mois, stack technologique recommandé, stratégie de go-to-market, pricing, nom & branding, etc.].
+ 

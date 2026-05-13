@@ -1,0 +1,280 @@
+{
+  "nav": {
+    "dashboard": "Vue d'ensemble",
+    "content": "Créer du contenu",
+    "calendar": "Calendrier",
+    "analytics": "Analytics",
+    "viralPredictor": "Viral Predictor",
+    "team": "Équipe",
+    "settings": "Paramètres",
+    "billing": "Abonnement",
+    "sections": {
+      "navigation": "Navigation",
+      "workspace": "Workspace"
+    },
+    "search": "Rechercher…",
+    "collapse": "Réduire",
+    "expand": "Agrandir",
+    "menu": "Menu",
+    "bottomLabels": {
+      "dashboard": "Home",
+      "content": "Créer",
+      "calendar": "Agenda",
+      "analytics": "Stats",
+      "viralPredictor": "Viral"
+    }
+  },
+  "auth": {
+    "login": {
+      "subtitle": "Connectez-vous à votre compte",
+      "email": "Email",
+      "password": "Mot de passe",
+      "forgot": "Oublié ?",
+      "submit": "Se connecter →",
+      "submitting": "Connexion…",
+      "or": "ou",
+      "google": "Continuer avec Google",
+      "noAccount": "Pas encore de compte ?",
+      "signupLink": "Démarrer gratuitement",
+      "errors": {
+        "invalid": "Email ou mot de passe incorrect.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "signup": {
+      "badge": "14 jours gratuits — sans carte bancaire",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Email professionnel",
+      "brandName": "Nom de la marque",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Min. 8 caractères",
+      "submit": "Créer mon compte →",
+      "submitting": "Création…",
+      "terms": "En vous inscrivant, vous acceptez nos",
+      "termsLink": "CGU",
+      "and": "et notre",
+      "privacyLink": "Politique de confidentialité",
+      "hasAccount": "Déjà un compte ?",
+      "loginLink": "Se connecter",
+      "errors": {
+        "duplicate": "Un compte existe déjà avec cet email.",
+        "weakPassword": "Mot de passe invalide : 8 caractères min., au moins 1 chiffre ou caractère spécial.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "forgotPassword": {
+      "subtitle": "Réinitialisation du mot de passe",
+      "title": "Mot de passe oublié ?",
+      "description": "Saisissez votre email et nous vous enverrons un lien de réinitialisation.",
+      "email": "Email",
+      "submit": "Envoyer le lien →",
+      "sending": "Envoi en cours…",
+      "sentTitle": "Email envoyé",
+      "sentDescription": "Si un compte est associé à {{email}}, vous recevrez un lien de réinitialisation dans quelques minutes.",
+      "sentSpam": "Vérifiez vos spams si vous ne le trouvez pas.",
+      "backToLogin": "← Retour à la connexion",
+      "backButton": "Retour à la connexion",
+      "error": "Une erreur est survenue. Réessayez."
+    },
+    "resetPassword": {
+      "subtitle": "Nouveau mot de passe",
+      "title": "Choisissez un nouveau mot de passe",
+      "description": "Minimum 8 caractères avec une majuscule et un chiffre.",
+      "newPassword": "Nouveau mot de passe",
+      "confirm": "Confirmer le mot de passe",
+      "submit": "Confirmer le nouveau mot de passe →",
+      "submitting": "Modification…",
+      "successTitle": "Mot de passe modifié",
+      "successDesc": "Redirection vers la connexion…",
+      "requestNew": "Demander un nouveau lien",
+      "strength": {
+        "chars": "8+ caractères",
+        "upper": "Majuscule",
+        "number": "Chiffre"
+      },
+      "errors": {
+        "tooShort": "Mot de passe trop court (min. 8 caractères).",
+        "mismatch": "Les mots de passe ne correspondent pas.",
+        "invalidLink": "Lien invalide ou expiré. Demandez un nouveau lien."
+      }
+    },
+    "verifyEmail": {
+      "verifyingTitle": "Vérification en cours…",
+      "verifyingDesc": "Un instant, nous confirmons votre adresse email.",
+      "successTitle": "Email vérifié !",
+      "successDesc": "Votre adresse email a été confirmée. Toutes les fonctionnalités BoostxAI sont maintenant actives.",
+      "toDashboard": "Accéder au dashboard →",
+      "errorTitle": "Vérification échouée",
+      "invalidLink": "Lien de vérification invalide.",
+      "invalidOrExpired": "Lien invalide ou expiré.",
+      "resend": "Renvoyer le lien de vérification",
+      "resendSent": "Email de vérification renvoyé !",
+      "sending": "Envoi…",
+      "continueToDashboard": "Continuer vers le dashboard"
+    }
+  },
+  "dashboard": {
+    "viralScore": "Viral Score moyen",
+    "performance": "Performance sur 7 jours",
+    "activity": "Activité récente",
+    "topPosts": {
+      "title": "Top Posts cette semaine",
+      "seeAll": "Voir tous les posts →",
+      "kImpressions": "K impressions"
+    },
+    "insights": "IA Insights",
+    "vsWeek": "vs semaine",
+    "pts": "pts",
+    "metrics": {
+      "impressions": "Impressions",
+      "engagement": "Taux d'engagement",
+      "followers": "Nouveaux followers"
+    },
+    "activity_items": {
+      "published": "Publié",
+      "generating": "En cours",
+      "scheduled": "Planifié",
+      "trend": "Tendance"
+    }
+  },
+  "analytics": {
+    "title": "Analytics Hub",
+    "export": "Exporter",
+    "performance": "Évolution des performances",
+    "contentTable": {
+      "title": "Performance du contenu",
+      "seeAll": "Voir tout →",
+      "rank": "#",
+      "content": "Contenu",
+      "impressions": "Impressions",
+      "engagement": "Engagement",
+      "score": "Score",
+      "type": "Type"
+    },
+    "insights": "IA Insights",
+    "periods": {
+      "7d": "7j",
+      "30d": "30j",
+      "90d": "90j",
+      "custom": "Personnalisé"
+    },
+    "metrics": {
+      "impressions": "Impressions",
+      "reach": "Reach",
+      "engagement": "Engagement",
+      "followers": "Followers +"
+    },
+    "vsWeek": "vs semaine"
+  },
+  "content": {
+    "status": {
+      "draft": "Brouillon",
+      "generating": "Génération…",
+      "ready": "Prêt",
+      "review": "En révision",
+      "approved": "Approuvé",
+      "scheduled": "Planifié",
+      "published": "Publié",
+      "archived": "Archivé"
+    },
+    "types": {
+      "post": "Post",
+      "thread": "Thread",
+      "carrousel": "Carrousel",
+      "response": "Réponse"
+    },
+    "intentions": {
+      "notoriety": "Notoriété",
+      "engagement": "Engagement",
+      "conversion": "Conversion",
+      "educational": "Éducatif"
+    },
+    "tones": {
+      "professional": "Professionnel",
+      "bold": "Bold",
+      "casual": "Décontracté",
+      "educational": "Éducatif"
+    },
+    "suggestions": {
+      "improveHook": "Améliorez l'accroche avec une question percutante",
+      "addCTA": "Ajoutez un call-to-action clair en fin de post",
+      "bestTime": "Meilleure heure de publication : 18h30"
+    },
+    "analyze": "Analyser maintenant",
+    "creator": {
+      "title": "Créateur de Contenu IA",
+      "subtitle": "Contenu pour",
+      "topicLabel": "Sujet / Idée",
+      "topicPlaceholder": "ex. Lancement nouvelle fonctionnalité épargne Djamo, conseils gestion financière…",
+      "sidebar": {
+        "type": "Type",
+        "intention": "Intention",
+        "tone": "Ton"
+      },
+      "variant": "Variante",
+      "generate": "Générer",
+      "newVariant": "Nouvelle variante",
+      "regenerate": "Régénérer",
+      "publish": "Publier maintenant",
+      "schedule": "Programmer · 18h30",
+      "sendForApproval": "Envoyer en approbation",
+      "brandSafety": "Brand Safety · Approuvé · Conforme aux guidelines",
+      "analyzing": "Analyse en cours…",
+      "scoreEmpty": "Le score viral apparaîtra après génération",
+      "aiSuggestions": "Suggestions IA",
+      "optimizeAll": "Tout optimiser automatiquement",
+      "hashtag": "Hashtag"
+    }
+  },
+  "viralPredictor": {
+    "title": "Viral Predictor",
+    "subtitle": "Testez votre contenu avant publication — 9 facteurs analysés en temps réel.",
+    "placeholder": "Entrez votre contenu ici...",
+    "analyze": "Analyser maintenant",
+    "emptyState": "Entrez du contenu et cliquez sur Analyser pour voir votre score viral.",
+    "brandLabel": "Marque :",
+    "languageLabel": "Langue :",
+    "applyAll": "Tout appliquer",
+    "openEditor": "Ouvrir l'éditeur",
+    "suggestions": {
+      "addQuestion": "Ajoutez une question dans les 20 premiers mots",
+      "publishTime": "Publiez à 18h30 au lieu de maintenant",
+      "addHashtag": "Ajoutez #AfricanStartup qui trend"
+    },
+    "breakdown": {
+      "hook": "Accroche",
+      "trend": "Tendance",
+      "brand": "Marque",
+      "timing": "Timing"
+    },
+    "topImprovements": "Top 3 Améliorations"
+  },
+  "billing": {
+    "plan": "Plan",
+    "credits": "crédits",
+    "upgrade": "Passer au plan supérieur",
+    "plans": {
+      "free": "Gratuit",
+      "starter": "Starter",
+      "pro": "Pro",
+      "enterprise": "Enterprise"
+    }
+  },
+  "common": {
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": "Créer",
+    "error": "Erreur",
+    "success": "Succès",
+    "confirm": "Confirmer",
+    "back": "Retour",
+    "next": "Suivant",
+    "export": "Exporter",
+    "search": "Rechercher…",
+    "language": "Langue"
+  }
+}

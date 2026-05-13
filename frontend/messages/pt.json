@@ -1,0 +1,68 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "content": "Conteúdo",
+    "analytics": "Analytics",
+    "calendar": "Calendário",
+    "viralPredictor": "Viral Predictor",
+    "settings": "Configurações",
+    "billing": "Faturamento",
+    "team": "Equipe",
+    "menu": "Menu"
+  },
+  "auth": {
+    "login": "Entrar",
+    "signup": "Cadastrar",
+    "logout": "Sair",
+    "forgotPassword": "Esqueci a senha",
+    "resetPassword": "Redefinir senha",
+    "verifyEmail": "Verificar e-mail",
+    "email": "E-mail",
+    "password": "Senha",
+    "name": "Nome"
+  },
+  "content": {
+    "generate": "Gerar",
+    "schedule": "Agendar",
+    "publish": "Publicar",
+    "draft": "Rascunho",
+    "review": "Em revisão",
+    "approved": "Aprovado",
+    "published": "Publicado",
+    "archived": "Arquivado",
+    "viralScore": "Pontuação Viral",
+    "brandVoice": "Voz da Marca"
+  },
+  "analytics": {
+    "impressions": "Impressões",
+    "reach": "Alcance",
+    "engagements": "Engajamentos",
+    "likes": "Curtidas",
+    "retweets": "Retuítes",
+    "followers": "Seguidores",
+    "engagementRate": "Taxa de engajamento"
+  },
+  "billing": {
+    "plan": "Plano",
+    "credits": "Créditos IA",
+    "upgrade": "Fazer upgrade",
+    "free": "Grátis",
+    "starter": "Starter",
+    "pro": "Pro",
+    "enterprise": "Enterprise"
+  },
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "create": "Criar",
+    "loading": "Carregando…",
+    "error": "Erro",
+    "success": "Sucesso",
+    "confirm": "Confirmar",
+    "back": "Voltar",
+    "next": "Próximo",
+    "export": "Exportar"
+  }
+}

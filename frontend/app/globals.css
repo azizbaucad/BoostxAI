@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────
+   BOOSTXAI DESIGN SYSTEM — Tailwind 4 Theme
+   Source: Stitch Project 11937623773014982839
+   ───────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* FONTS */
+  --font-display: var(--font-body);
+  --font-body: "Inter", "Poppins", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* ==================== DARK MODE (Default) ==================== */
+  /* Ultra-premium Neon Dark: profond, moderne et reposant */
+  --color-bg-base: #0A0F1C;
+  --color-bg-elevated: #111827;
+  --color-bg-overlay: #0F172A;
+  --color-bg-subtle: #1E2937;
+  --color-bg-muted: #162033;
+
+  /* BORDERS */
+  --color-border-base: rgba(148, 163, 184, 0.08);
+  --color-border-strong: rgba(148, 163, 184, 0.14);
+  --color-border-focus: rgba(251, 146, 60, 0.5);
+
+  /* BRAND ORANGE (optimisé) */
+  --color-brand-50: #FFF7ED;
+  --color-brand-100: #FFEDD5;
+  --color-brand-200: #FED7AA;
+  --color-brand-300: #FDBA74;
+  --color-brand-400: #FB923C;
+  --color-brand-500: #F97316;
+  --color-brand-600: #EA580C;
+  --color-brand-700: #C2410C;
+  --color-brand-800: #9A3412;
+  --color-brand-900: #7C2D12;
+
+  /* ACCENT (Cyan froid Neon) */
+  --color-accent-300: #67E8F9;
+  --color-accent-400: #22D3EE;
+  --color-accent-500: #06B6D4;
+  --color-accent-600: #0891B2;
+  --color-accent-700: #0E7490;
+
+  /* SUCCESS / WARNING / DANGER */
+  --color-success-400: #34D399;
+  --color-success-500: #10B981;
+  --color-success-600: #059669;
+
+  --color-warning-400: #FB923C;
+  --color-warning-500: #F97316;
+
+  --color-danger-400: #F87171;
+  --color-danger-500: #EF4444;
+
+  /* TEXT */
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-tertiary: #94A3B8;
+  --color-text-disabled: #64748B;
+  --color-text-inverse: #0F172A;
+
+  /* VIRAL GRADES (adapté Neon) */
+  --color-viral-s: #F59E0B;
+  --color-viral-a: #34D399;
+  --color-viral-b: #22D3EE;
+  --color-viral-c: #FB923C;
+  --color-viral-d: #F59E0B;
+  --color-viral-f: #F87171;
+
+  /* STATUSES */
+  --color-status-draft: #64748B;
+  --color-status-review: #F59E0B;
+  --color-status-approved: #22D3EE;
+  --color-status-scheduled: #A78BFA;
+  --color-status-published: #34D399;
+  --color-status-failed: #F87171;
+
+  /* SURFACE SYSTEM */
+  --color-surface: #111827;
+  --color-surface-dim: #1E2937;
+  --color-surface-bright: #334155;
+  --color-surface-lowest: #0A0F1C;
+  --color-surface-low: #111827;
+  --color-surface-container: #1E2937;
+  --color-surface-high: #334155;
+  --color-surface-highest: #475569;
+  --color-on-surface: #F1F5F9;
+  --color-primary: #FB923C;
+  --color-secondary: #22D3EE;
+  --color-tertiary: #67E8F9;
+  --color-outline: #94A3B8;
+
+  /* BORDER RADIUS */
+  --radius-base: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* BUTTON RADIUS */
+  --radius-button: 8px;
+
+  /* SPACING */
+  --spacing-sidebar: 240px;
+  --spacing-sidebar-collapsed: 64px;
+
+  /* SHADOWS — Neon Premium */
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(148, 163, 184, 0.06);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(148, 163, 184, 0.08);
+  --shadow-lg: 0 16px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(148, 163, 184, 0.10);
+  --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(148, 163, 184, 0.12);
+
+  --shadow-glow-amber: 0 0 20px rgba(251, 146, 60, 0.25), 0 0 50px rgba(251, 146, 60, 0.1);
+  --shadow-glow-blue:  0 0 20px rgba(34, 211, 238, 0.22), 0 0 50px rgba(34, 211, 238, 0.08);
+  --shadow-glow-green: 0 0 20px rgba(52, 211, 153, 0.22), 0 0 50px rgba(52, 211, 153, 0.08);
+
+  /* HOVER OVERLAYS */
+  --color-hover-overlay: rgba(241, 245, 249, 0.04);
+  --color-hover-subtle: rgba(241, 245, 249, 0.025);
+  --color-hover-micro: rgba(241, 245, 249, 0.015);
+
+  /* ANIMATION & EASINGS */
+  --duration-instant: 50ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-story: 800ms;
+  --duration-epic: 1200ms;
+
+  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Z-INDEX */
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* TRANSITIONS */
+  --transition-theme: background-color 250ms var(--ease-default), color 250ms var(--ease-default), border-color 250ms var(--ease-default), box-shadow 250ms var(--ease-default);
+}
+
+/* ─── Base ─────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  transition: background-color 250ms var(--ease-default), color 250ms var(--ease-default);
+}
+
+/* ... (le reste du code reste inchangé jusqu'aux light-mode) ... */
+
+/* ─── Light Mode — Neon-inspired (Cool & Ultra Premium) ─────────── */
+.light-mode {
+  /* === Backgrounds (très clairs et froids) === */
+  --color-bg-base: #F8FAFC;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-overlay: #F1F5F9;
+  --color-bg-subtle: #F8FAFC;
+  --color-bg-muted: #F1F4F9;
+
+  /* === Borders (très légers) === */
+  --color-border-base: rgba(15, 23, 42, 0.08);
+  --color-border-strong: rgba(15, 23, 42, 0.14);
+  --color-border-focus: rgba(249, 115, 22, 0.4);
+
+  /* === Text (contraste doux et froid) === */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #64748B;
+  --color-text-disabled: #94A3B8;
+  --color-text-inverse: #F8FAFC;
+
+  /* === Hover States (très subtils comme Neon) === */
+  --color-hover-overlay: rgba(15, 23, 42, 0.03);
+  --color-hover-subtle: rgba(15, 23, 42, 0.02);
+  --color-hover-micro: rgba(15, 23, 42, 0.01);
+
+  /* === Brand & Accents (Orange gardé mais mieux équilibré) === */
+  --color-primary: #F97316;           /* Orange plus vif et moderne */
+  --color-primary-hover: #EA580C;
+  --color-secondary: #0E7490;         /* Cyan-bleu froid (Neon style) */
+  --color-tertiary: #0369A1;
+
+  --color-brand-400: #C2410C;         /* Meilleur contraste */
+
+  /* === Viral Score (refroidi) === */
+  --color-viral-s: #D97706;
+  --color-viral-a: #10B981;
+  --color-viral-b: #0E7490;
+  --color-viral-c: #B45309;
+  --color-viral-d: #D97706;
+  --color-viral-f: #EF4444;
+
+  /* === Surface System === */
+  --color-surface: #F8FAFC;
+  --color-surface-dim: #F1F5F9;
+  --color-surface-bright: #E6ECF5;
+  --color-surface-lowest: #FFFFFF;
+  --color-surface-container: #F8FAFC;
+  --color-surface-high: #E2E8F0;
+  --color-surface-highest: #CBD5E1;
+  --color-on-surface: #0F172A;
+
+  /* === Shadows — Style Neon (Plat et précis) === */
+  --shadow-xs: none;
+  --shadow-sm: 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 0 0 1px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 0 0 1px rgba(15, 23, 42, 0.14);
+  --shadow-xl: 0 0 0 1px rgba(15, 23, 42, 0.16);
+
+  /* Glows supprimés */
+  --shadow-glow-amber: none;
+  --shadow-glow-blue:  none;
+  --shadow-glow-green: none;
+
+  color-scheme: light;
+}
+
+/* Scrollbar style Neon */
+.light-mode ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.09);
+  border-radius: 9999px;
+}
+.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.16);
+}
+
+/* Gradients plus froids et modernes */
+.light-mode .gradient-brand {
+  background: linear-gradient(135deg, #F97316 0%, #FB923C 50%, #F59E0B 100%);
+}
+
+.light-mode .gradient-hero {
+  background: radial-gradient(
+    ellipse 80% 65% at 50% -20%,
+    rgba(249, 115, 22, 0.085) 0%,
+    rgba(14, 116, 144, 0.055) 55%,
+    transparent 100%
+  );
+}
+
+.light-mode .gradient-ai {
+  background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
+}
+
+.light-mode .gradient-surface {
+  background: linear-gradient(145deg, rgba(15,23,42,0.012) 0%, transparent 80%);
+}
+
+/* Shimmer froid */
+.light-mode .shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.025) 0%,
+    rgba(15, 23, 42, 0.055) 50%,
+    rgba(15, 23, 42, 0.025) 100%
+  );
+}
+
+/* Glow animations supprimées pour le look plat */
+@keyframes pulse-glow-amber {
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: none; }
+}
+
+/* Global focus system */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: var(--color-brand-500) !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
