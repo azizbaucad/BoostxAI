@@ -19,11 +19,13 @@ import {
   Users as UsersIcon,
   Search,
   Globe,
+  SunMoon,
   X,
 } from "lucide-react";
 import { useUIStore } from "@/store/ui";
 import { useAuthStore } from "@/store/auth";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
+import { ThemeSelector } from "@/components/ui/theme-selector";
 import { TooltipPro } from "@/components/ui/tooltip-pro";
 
 export function Sidebar() {
@@ -31,6 +33,7 @@ export function Sidebar() {
   const { userName, brandName, plan, credits, initialized, init } = useAuthStore();
   const [collapsed, setCollapsed] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
   const pathname = usePathname();
   const setCommandPaletteOpen = useUIStore((s) => s.setCommandPaletteOpen);
   const mobileSidebarOpen = useUIStore((s) => s.mobileSidebarOpen);
@@ -197,10 +200,18 @@ export function Sidebar() {
         })}
       </nav>
 
-      {/* Language switcher */}
+      {/* Theme + Language switchers */}
       <div className="border-t border-border-strong px-3 py-2.5">
         {collapsed && !isMobile ? (
-          <div className="flex justify-center">
+          <div className="flex flex-col items-center gap-2">
+            <button
+              onClick={() => setThemeOpen(!themeOpen)}
+              className="h-8 w-8 rounded-[var(--radius-button)] flex items-center justify-center text-text-tertiary hover:text-text-primary hover:bg-hover-overlay transition-colors"
+              aria-label="Thème"
+              title="Thème"
+            >
+              <SunMoon className="h-4 w-4" />
+            </button>
             <button
               onClick={() => setLangOpen(!langOpen)}
               className="h-8 w-8 rounded-[var(--radius-button)] flex items-center justify-center text-text-tertiary hover:text-text-primary hover:bg-hover-overlay transition-colors"
@@ -212,6 +223,27 @@ export function Sidebar() {
           </div>
         ) : (
           <div className="space-y-1.5">
+            {/* Theme */}
+            <button
+              onClick={() => setThemeOpen(!themeOpen)}
+              className="w-full flex items-center gap-2 px-2 py-1.5 rounded-[var(--radius-button)] text-xs text-text-tertiary hover:text-text-secondary hover:bg-hover-subtle transition-colors"
+              aria-label="Thème"
+            >
+              <SunMoon className="h-3.5 w-3.5 shrink-0" />
+              <span className="flex-1 text-left">Thème</span>
+              <svg
+                className={cn("h-3 w-3 transition-transform", themeOpen ? "rotate-180" : "")}
+                fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            {themeOpen && (
+              <div className="pl-1 pr-1">
+                <ThemeSelector />
+              </div>
+            )}
+            {/* Language */}
             <button
               onClick={() => setLangOpen(!langOpen)}
               className="w-full flex items-center gap-2 px-2 py-1.5 rounded-[var(--radius-button)] text-xs text-text-tertiary hover:text-text-secondary hover:bg-hover-subtle transition-colors"

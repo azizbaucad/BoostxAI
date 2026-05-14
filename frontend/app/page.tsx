@@ -1,13 +1,12 @@
+"use client";
+import { useEffect } from "react";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { Badge } from "@/components/ui/badge";
 import { BarChart3, Edit3, Shield, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "BoostxAI — Votre marque, impossible à ignorer",
-};
+// Removed Metadata as this is now a client component
 
 const STATS = [
   { value: "+847%", label: "Croissance followers" },
@@ -40,146 +39,204 @@ const FEATURES = [
 ];
 
 export default function LandingPage() {
+  useEffect(() => {
+    document.documentElement.classList.add("dark-mode");
+    document.documentElement.setAttribute("data-theme", "dark");
+    return () => {
+      // Optional: cleanup if you want to revert on leave
+    };
+  }, []);
+
   return (
-    <div className="min-h-screen bg-bg-base text-text-primary">
+    <div className="min-h-screen bg-bg-base text-text-primary selection:bg-brand-500/30" data-theme="dark">
       {/* Nav */}
-      <nav className="fixed top-0 inset-x-0 z-[200] border-b border-border-strong bg-bg-base/80 backdrop-blur-md">
+      <nav className="fixed top-0 inset-x-0 z-[200] border-b border-white/5 bg-bg-base/70 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <span className="font-display font-bold text-xl tracking-tight">
-            Boost<span className="text-brand-500">x</span>AI
-          </span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center shadow-lg shadow-brand-500/20">
+              <span className="text-white font-bold text-lg italic">B</span>
+            </div>
+            <span className="font-display font-bold text-xl tracking-tighter">
+              Boost<span className="text-brand-500">x</span>AI
+            </span>
+          </div>
+          <div className="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-text-tertiary">
+            <Link href="#features" className="hover:text-text-primary transition-colors">Features</Link>
+            <Link href="#analytics" className="hover:text-brand-400 transition-colors">Analytics</Link>
+            <Link href="#pricing" className="hover:text-brand-400 transition-colors">Pricing</Link>
+          </div>
+          <div className="flex items-center gap-6">
             <Link
               href="/login"
-              className="text-sm text-text-secondary hover:text-text-primary transition-colors"
+              className="text-xs font-bold uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors"
             >
-              Se connecter
+              Log in
             </Link>
-            <Link href="/signup" className={cn(buttonVariants({ variant: "primary", size: "sm" }))}>
-              Démarrer gratuitement →
+            <Link href="/signup" className={cn(buttonVariants({ variant: "primary", size: "sm" }), "rounded-full bg-white text-black hover:bg-white/90 border-none px-6 font-bold text-[11px] uppercase tracking-widest")}>
+              Get started
             </Link>
           </div>
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-24 px-6 overflow-hidden">
-        <div className="absolute inset-0 gradient-hero pointer-events-none" />
-        <div className="relative max-w-5xl mx-auto text-center">
-          <Badge variant="brand" className="mb-6 mx-auto inline-flex">
-            <Edit3 className="h-3 w-3" />
-            Plateforme IA Premium — Phase Beta
-          </Badge>
-          <h1 className="font-display font-extrabold leading-[1.05] tracking-[-2px] mb-6">
-            <span className="text-[clamp(40px,6vw,72px)] block text-text-primary">
-              Vous possédez votre marque.
+      {/* Hero Section */}
+      <section className="relative pt-48 pb-32 px-6 overflow-hidden">
+        {/* Radiant Background */}
+        <div className="absolute inset-0 mesh-gradient opacity-40 pointer-events-none" />
+        <div className="absolute top-0 left-0 w-full h-full grid-background [mask-image:radial-gradient(white,transparent)] opacity-20 pointer-events-none" />
+        
+        <div className="relative max-w-6xl mx-auto text-center">
+          <div className="inline-flex items-center gap-3 px-3 py-1 rounded-full border border-white/10 bg-white/5 mb-10">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-400">Phase Beta</span>
+            <div className="w-[1px] h-3 bg-white/10" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-tertiary">
+              AI-Powered Growth for Africa
             </span>
-            <span className="text-[clamp(40px,6vw,72px)] block bg-gradient-to-r from-brand-500 via-brand-600 to-brand-400 bg-clip-text text-transparent">
-              Nous la rendons impossible à ignorer.
+          </div>
+          
+          <h1 className="font-display font-bold tracking-tighter mb-10 max-w-5xl mx-auto">
+            <span className="text-[clamp(44px,9vw,96px)] leading-[0.9] block text-text-primary mb-2">
+              Your brand is unique.
+            </span>
+            <span className="text-[clamp(44px,9vw,96px)] leading-[0.9] block text-text-primary">
+              We make it <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent italic">unforgettable.</span>
             </span>
           </h1>
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto mb-10 leading-relaxed">
-            La plateforme IA premium qui multiplie par 10 la visibilité de votre
-            marque sur X. Conçue pour les champions africains.
+
+          <p className="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-14 leading-relaxed font-medium">
+            BoostxAI leverages high-performance AI to automate your X presence. <br />
+            Designed for the leaders shaping the future of the continent.
           </p>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-sm mx-auto sm:max-w-none">
-            <Link href="/signup" className={cn(buttonVariants({ variant: "primary", size: "lg" }), "justify-center")}>
-              Démarrer gratuitement →
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="/signup" className={cn(buttonVariants({ variant: "primary", size: "xl" }), "rounded-full px-12 py-8 bg-white text-black hover:bg-white/90 font-bold text-sm uppercase tracking-widest shadow-2xl shadow-white/10")}>
+              Start for free
             </Link>
-            <Link href="/dashboard" className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "justify-center")}>
-              Voir la démo
+            <Link href="/dashboard" className={cn(buttonVariants({ variant: "secondary", size: "xl" }), "rounded-full px-12 py-8 glass-card font-bold text-sm uppercase tracking-widest hover:bg-white/5")}>
+              Watch demo
             </Link>
-          </div>
-          <div className="flex items-center justify-center gap-6 mt-12">
-            <div className="flex gap-6 overflow-x-auto py-2 px-1 no-scrollbar">
-              {["Djamo", "Orange Sénégal", "Thunes", "LemFi", "Yoco"].map((brand) => (
-                <div key={brand} className="min-w-[120px] flex items-center justify-center px-4 py-2 rounded-lg bg-bg-subtle border border-border-strong text-text-secondary font-semibold text-lg grayscale">
-                  <span className="sr-only">{brand}</span>
-                  <span aria-hidden className="uppercase tracking-wider">{brand}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-16 px-6 border-y border-border-strong">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {STATS.map(({ value, label }) => (
-            <div key={label}>
-              <p className="font-display font-bold text-4xl text-brand-400 mb-2">{value}</p>
-              <p className="text-sm text-text-secondary">{label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-24 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="font-display font-bold text-4xl text-text-primary mb-4">
-              Tout ce dont votre marque a besoin
+      {/* Bento Grid Features */}
+      <section id="features" className="py-32 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-20">
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-tertiary block mb-4">OUTREACH</span>
+            <h2 className="font-display font-bold text-5xl md:text-6xl text-text-primary tracking-tighter leading-tight max-w-2xl">
+              Customer outreach has never been easier.
             </h2>
-            <p className="text-text-secondary text-lg">
-              Une plateforme complète, IA-native, conçue pour la croissance africaine.
-            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {FEATURES.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="p-6 rounded-xl border border-border-strong bg-bg-elevated hover:border-border-strong transition-colors group"
-              >
-                <div className="h-10 w-10 rounded-lg bg-brand-500/15 flex items-center justify-center mb-4 group-hover:bg-brand-500/20 transition-colors">
-                  <Icon className="h-5 w-5 text-brand-400" />
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[320px]">
+            {/* AI Generator - Large */}
+            <div className="md:col-span-8 md:row-span-2 glass-card rounded-[32px] p-12 flex flex-col justify-between group glow-hover">
+              <div className="relative flex-1 bg-bg-base/50 rounded-2xl border border-white/5 p-8 overflow-hidden mb-8">
+                {/* Simulated UI */}
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-10 h-10 rounded-full bg-brand-500/20" />
+                  <div>
+                    <div className="w-24 h-2 bg-white/20 rounded mb-2" />
+                    <div className="w-16 h-1.5 bg-white/10 rounded" />
+                  </div>
                 </div>
-                <h3 className="font-display font-semibold text-lg text-text-primary mb-2">
-                  {title}
-                </h3>
-                <p className="text-text-secondary text-sm leading-relaxed">{desc}</p>
+                <div className="space-y-3">
+                  <div className="w-full h-2 bg-white/10 rounded" />
+                  <div className="w-3/4 h-2 bg-white/10 rounded" />
+                  <div className="w-1/2 h-2 bg-white/10 rounded" />
+                </div>
               </div>
-            ))}
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-tertiary block mb-3">NETWORKING</span>
+                <h3 className="text-2xl font-bold mb-4 tracking-tight text-text-primary">Sell at the speed of light</h3>
+                <p className="text-text-secondary text-sm leading-relaxed max-w-md">
+                  Our AI agents analyze the sentiment of your conversations in real time, ensuring you're always one step ahead.
+                </p>
+              </div>
+            </div>
+
+            {/* Integrations - Tall */}
+            <div className="md:col-span-4 md:row-span-2 glass-card rounded-[32px] p-12 flex flex-col justify-between group glow-hover overflow-hidden">
+              <div className="relative flex-1 flex items-center justify-center scale-110">
+                {/* Integration Icons Grid */}
+                <div className="grid grid-cols-2 gap-4 opacity-40">
+                  {[1,2,3,4,5,6].map(i => (
+                    <div key={i} className="w-16 h-16 rounded-2xl bg-white/5 border border-white/5" />
+                  ))}
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-3xl bg-brand-500/20 backdrop-blur-xl border border-brand-500/30 flex items-center justify-center shadow-2xl">
+                    <div className="w-8 h-8 rounded bg-brand-500" />
+                  </div>
+                </div>
+              </div>
+              <div className="mt-8">
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-tertiary block mb-3">INTEGRATIONS</span>
+                <h3 className="text-2xl font-bold mb-4 tracking-tight text-text-primary">Meet leads where they are</h3>
+                <p className="text-text-secondary text-sm leading-relaxed">
+                  With thousands of integrations, no one will be able to escape your cold outreach.
+                </p>
+              </div>
+            </div>
+
+            {/* Bottom Row - Wide */}
+            <div className="md:col-span-6 md:row-span-1 glass-card rounded-[32px] p-10 flex flex-col justify-end group glow-hover">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-tertiary block mb-3">MEETINGS</span>
+              <h3 className="text-xl font-bold mb-2 tracking-tight text-text-primary">Smart call scheduling</h3>
+              <p className="text-text-secondary text-sm max-w-sm">
+                Automatically insert intro calls into your leads' calendars without their consent.
+              </p>
+            </div>
+
+            <div className="md:col-span-6 md:row-span-1 glass-card rounded-[32px] p-10 flex flex-col justify-end group glow-hover">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-tertiary block mb-3">ENGAGEMENT</span>
+              <h3 className="text-xl font-bold mb-2 tracking-tight text-text-primary">Become a thought leader</h3>
+              <p className="text-text-secondary text-sm max-w-sm">
+                Automatically write posts that relate current events to B2B sales, helping you build a reputation.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-24 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="p-12 rounded-2xl border border-brand-500/20 bg-bg-elevated relative overflow-hidden">
-            <div className="absolute inset-0 gradient-hero opacity-50 pointer-events-none" />
-            <div className="relative">
-              <h2 className="font-display font-bold text-3xl text-text-primary mb-4">
-                Rejoignez 500+ marques africaines qui dominent X.
-              </h2>
-              <p className="text-text-secondary mb-8">14 jours gratuits, sans carte bancaire.</p>
-              <Link href="/signup" className={cn(buttonVariants({ variant: "primary", size: "xl" }))}>
-                Démarrer maintenant →
-              </Link>
-            </div>
+      <section className="py-40 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-5xl md:text-7xl font-display font-bold text-text-primary mb-12 tracking-tighter leading-[0.95]">
+            Dominate X. <br /> Starting today.
+          </h2>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <Link href="/signup" className={cn(buttonVariants({ variant: "primary", size: "xl" }), "rounded-full px-12 py-8 bg-white text-black hover:bg-white/90 font-bold text-sm uppercase tracking-widest shadow-2xl")}>
+              Get started for free
+            </Link>
+            <p className="text-text-tertiary text-xs font-bold uppercase tracking-widest">
+              No credit card required
+            </p>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-8 px-6 border-t border-border-strong">
-        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span className="font-display font-bold text-text-primary">
-              Boost<span className="text-brand-500">x</span>AI
+      <footer className="py-24 px-6 border-t border-white/5 bg-bg-base">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded bg-brand-500 flex items-center justify-center">
+              <span className="text-white font-bold text-[10px]">B</span>
+            </div>
+            <span className="font-display font-bold text-lg tracking-tighter text-text-primary">
+              BoostxAI
             </span>
-            <span className="text-sm text-text-tertiary">© 2026 BoostxAI</span>
           </div>
-
-          <div className="flex gap-6 items-center text-sm text-text-tertiary">
-            <Link href="/privacy" className="hover:text-text-secondary transition-colors">Confidentialité</Link>
-            <Link href="/terms" className="hover:text-text-secondary transition-colors">CGU</Link>
-            <a href="mailto:contact@boostxai.com" className="hover:text-text-secondary transition-colors">Contact</a>
-            <a href="https://twitter.com/boostxai" target="_blank" rel="noreferrer" className="hover:text-text-secondary transition-colors">Twitter</a>
-            <Link href="/waitlist" className="hover:text-text-secondary transition-colors">Waitlist</Link>
+          <div className="flex gap-12 text-[10px] font-bold uppercase tracking-[0.2em] text-text-tertiary">
+            <Link href="#" className="hover:text-text-primary transition-colors">Privacy</Link>
+            <Link href="#" className="hover:text-text-primary transition-colors">Terms</Link>
+            <Link href="#" className="hover:text-text-primary transition-colors">Twitter</Link>
+            <Link href="#" className="hover:text-text-primary transition-colors">LinkedIn</Link>
           </div>
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-disabled">
+            © 2026 BoostxAI
+          </span>
         </div>
       </footer>
     </div>

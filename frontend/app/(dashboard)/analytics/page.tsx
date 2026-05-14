@@ -7,8 +7,9 @@ import { AnalyticsChart } from "@/components/ui/analytics-chart";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart3, Download, FlaskConical, Lightbulb } from "lucide-react";
+import { ArrowRight, BarChart3, Clock, Download, FlaskConical, MessageCircleQuestion, PenLine, TrendingUp } from "lucide-react";
 import { useBrandStore } from "@/store/brand";
+import { toast } from "@/store/toast";
 
 const TOP_POSTS = [
   { rank: 1, text: "Votre argent, vos règles…", impressions: 48_200, engagement: "7.3%", score: 92, type: "Post" },
@@ -18,16 +19,22 @@ const TOP_POSTS = [
   { rank: 5, text: "La fintech africaine en 2026...", impressions: 14_800, engagement: "3.9%", score: 65, type: "Carrousel" },
 ];
 
-const INSIGHTS_FR = [
-  { emoji: "💡", text: "Vos threads performent 2.8× mieux que vos posts simples. Recommandation : augmenter la fréquence des threads.", action: null },
-  { emoji: "⏰", text: "Votre audience est la plus active entre 8h-9h et 18h-19h. Prochain post recommandé : jeudi 14 mai à 18h30.", action: null },
-  { emoji: "📈", text: "#FintechAfrica en forte croissance (+340% cette semaine).", action: "Créer un post →" },
+type Insight = {
+  icon: React.ElementType;
+  text: string;
+  action: string | null;
+};
+
+const INSIGHTS_FR: Insight[] = [
+  { icon: MessageCircleQuestion, text: "Vos threads performent 2.8× mieux que vos posts simples. Recommandation : augmenter la fréquence des threads.", action: null },
+  { icon: Clock, text: "Votre audience est la plus active entre 8h-9h et 18h-19h. Prochain post recommandé : jeudi 14 mai à 18h30.", action: null },
+  { icon: TrendingUp, text: "#FintechAfrica en forte croissance (+340% cette semaine).", action: "Créer un post →" },
 ];
 
-const INSIGHTS_EN = [
-  { emoji: "💡", text: "Your threads perform 2.8× better than simple posts. Recommendation: increase thread frequency.", action: null },
-  { emoji: "⏰", text: "Your audience is most active between 8-9am and 6-7pm. Next recommended post: Thursday May 14 at 6:30pm.", action: null },
-  { emoji: "📈", text: "#FintechAfrica growing fast (+340% this week).", action: "Create a post →" },
+const INSIGHTS_EN: Insight[] = [
+  { icon: MessageCircleQuestion, text: "Your threads perform 2.8× better than simple posts. Recommendation: increase thread frequency.", action: null },
+  { icon: Clock, text: "Your audience is most active between 8-9am and 6-7pm. Next recommended post: Thursday May 14 at 6:30pm.", action: null },
+  { icon: TrendingUp, text: "#FintechAfrica growing fast (+340% this week).", action: "Create a post →" },
 ];
 
 type ChartKey = "impressions" | "reach" | "followers";
@@ -240,7 +247,7 @@ export default function AnalyticsPage() {
       <Card variant="ai" padding="md">
         <CardHeader>
           <CardTitle className="text-base font-semibold text-text-primary flex items-center gap-2">
-            <Lightbulb className="h-4 w-4 text-accent-400" />
+            <PenLine className="h-4 w-4 text-accent-400" />
             {t("analytics.insights")}
           </CardTitle>
         </CardHeader>
@@ -248,7 +255,7 @@ export default function AnalyticsPage() {
           <div className="space-y-3">
             {insights.map((insight, i) => (
               <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-hover-micro border border-border-strong">
-                <span className="text-base mt-0.5">{insight.emoji}</span>
+                <insight.icon className="h-4 w-4 text-text-tertiary mt-0.5 shrink-0" />
                 <div className="flex-1">
                   <p className="text-sm text-text-secondary">{insight.text}</p>
                   {insight.action && (

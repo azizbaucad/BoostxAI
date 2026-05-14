@@ -9,7 +9,7 @@ import { DashboardHeader, AIInsightButton } from "@/components/ui/dashboard-head
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, Clock, Lightbulb, TrendingUp } from "lucide-react";
+import { CheckCircle2, Clock, MessageCircleQuestion, PenLine, TrendingUp } from "lucide-react";
 
 const TOP_POSTS = [
   {
@@ -36,16 +36,22 @@ const ACTIVITY = [
   { type: "trend", text: "#FintechAfrica trending", time: "Now" },
 ];
 
-const INSIGHTS_FR = [
-  "💡 Vos posts avec une question reçoivent 3× plus d'engagement.",
-  "⏰ Meilleures heures : 8h, 13h, 18h30",
-  "📈 #AfricanStartup en tendance",
+type Insight = {
+  icon: React.ElementType;
+  text: string;
+  action?: boolean;
+};
+
+const INSIGHTS_FR: Insight[] = [
+  { icon: MessageCircleQuestion, text: "Vos posts avec une question reçoivent 3× plus d'engagement." },
+  { icon: Clock, text: "Meilleures heures : 8h, 13h, 18h30" },
+  { icon: TrendingUp, text: "#AfricanStartup en tendance", action: true },
 ];
 
-const INSIGHTS_EN = [
-  "💡 Posts with a question get 3× more engagement.",
-  "⏰ Best times: 8am, 1pm, 6:30pm",
-  "📈 #AfricanStartup trending",
+const INSIGHTS_EN: Insight[] = [
+  { icon: MessageCircleQuestion, text: "Posts with a question get 3× more engagement." },
+  { icon: Clock, text: "Best times: 8am, 1pm, 6:30pm" },
+  { icon: TrendingUp, text: "#AfricanStartup trending", action: true },
 ];
 
 export default function DashboardPage() {
@@ -204,22 +210,27 @@ export default function DashboardPage() {
         <Card variant="ai">
           <CardHeader>
             <CardTitle className="text-text-primary text-base font-semibold flex items-center gap-2">
-              <Lightbulb className="h-4 w-4 text-accent-400" />
+              <PenLine className="h-4 w-4 text-accent-400" />
               {t('dashboard.insights')}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {insights.map((text, i) => (
+              {insights.map((insight, i) => (
                 <div key={i} className="p-3 rounded-lg bg-hover-micro border border-border-strong">
-                  {i === 2 ? (
-                    <div>
-                      <p className="text-sm text-text-primary">{text}</p>
-                      <AIInsightButton label={lang === 'en' ? 'Create a post →' : 'Créer un post →'} />
+                  <div className="flex items-start gap-3">
+                    <insight.icon className="h-4 w-4 text-text-tertiary mt-0.5 shrink-0" />
+                    <div className="flex-1">
+                      {insight.action ? (
+                        <div>
+                          <p className="text-sm text-text-primary">{insight.text}</p>
+                          <AIInsightButton label={lang === 'en' ? 'Create a post →' : 'Créer un post →'} />
+                        </div>
+                      ) : (
+                        <p className="text-sm text-text-primary">{insight.text}</p>
+                      )}
                     </div>
-                  ) : (
-                    <p className="text-sm text-text-primary">{text}</p>
-                  )}
+                  </div>
                 </div>
               ))}
             </div>

@@ -215,7 +215,7 @@ export default function CalendarPage() {
             onClick={() => {
               const d = new Date();
               const s = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-              router.push(`/dashboard/content?date=${s}`);
+              router.push(`/content?date=${s}`);
             }}
           >
             <Plus className="h-3.5 w-3.5" />
@@ -275,7 +275,7 @@ export default function CalendarPage() {
                         e.stopPropagation();
                         const day = dayNum;
                         const s = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-                        router.push(`/dashboard/content?date=${s}`);
+                        router.push(`/content?date=${s}`);
                       }}
                       className="opacity-0 group-hover:opacity-100 h-4 w-4 rounded flex items-center justify-center text-text-tertiary hover:text-brand-400 transition-all"
                       aria-label="Add post"
@@ -359,7 +359,7 @@ export default function CalendarPage() {
                 className="mt-1 gap-1.5"
                 onClick={() => {
                   const s = `${year}-${String(month + 1).padStart(2, '0')}-${String(Number(selected)).padStart(2, '0')}`;
-                  router.push(`/dashboard/content?date=${s}`);
+                  router.push(`/content?date=${s}`);
                 }}
               >
                 <Plus className="h-3.5 w-3.5" />

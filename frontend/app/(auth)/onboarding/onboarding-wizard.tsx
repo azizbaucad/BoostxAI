@@ -27,7 +27,6 @@ export function OnboardingWizard() {
   const [brandData, setBrandData] = useState({ name: '', industry: '', handle: '' });
 
   useEffect(() => {
-    // Initial check
     const checkExistingOrg = async () => {
       try {
         const profile = await api.get<{ memberships: any[] }>('/auth/me');
@@ -36,8 +35,8 @@ export function OnboardingWizard() {
           localStorage.setItem('currentOrgId', firstOrg.id);
           setStep('brand');
         }
-      } catch (err) {
-        console.error('Failed to check existing org:', err);
+      } catch {
+        // Best-effort — new users have no org yet, wizard stays at step 1
       }
     };
     checkExistingOrg();
@@ -57,6 +56,10 @@ export function OnboardingWizard() {
       track('onboarding_org_created', { plan: 'FREE' });
       setStep('brand');
     } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        router.replace('/login');
+        return;
+      }
       setError(err instanceof ApiError ? err.message : 'Unable to create organisation. Please try again.');
     } finally {
       setLoading(false);

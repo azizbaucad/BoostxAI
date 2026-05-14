@@ -57,7 +57,28 @@
       "Bash(Select-Object -First 50)",
       "Bash(Format-Table FullName, PSIsContainer)",
       "Bash(xargs grep -l \"next/font\")",
-      "Bash(xargs grep -l \"theme\\\\|font\")"
+      "Bash(xargs grep -l \"theme\\\\|font\")",
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\" -Depth 1 | Where-Object { $_.Name -ne 'frontend' } | Select-Object Name, PSIsContainer)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\backend\" -Force -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })",
+      "PowerShell($items = Get-ChildItem \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\backend\"; foreach \\($item in $items\\) { Write-Output \"$\\($item.Name\\) - $\\($item.PSIsContainer\\)\" })",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\backend\"; $output = npm install --no-audit --no-fund 2>&1; Write-Output $output; Write-Output \"EXIT_CODE: $LASTEXITCODE\")",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\backend\"; $output = npx prisma generate 2>&1; Write-Output $output; Write-Output \"EXIT_CODE: $LASTEXITCODE\")",
+      "PowerShell(Remove-Item \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\backend\\\\node_modules\\\\.prisma\\\\client\\\\query_engine-windows.dll.node\" -Force -ErrorAction SilentlyContinue; Write-Output \"Removed existing DLL\"; Set-Location \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\backend\"; $output = npx prisma generate 2>&1; Write-Output $output; Write-Output \"EXIT_CODE: $LASTEXITCODE\")",
+      "PowerShell($f = \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\backend\\\\node_modules\\\\.prisma\\\\client\\\\query_engine-windows.dll.node\"; \\(Get-Item $f\\).Attributes; \\(Get-Acl $f\\).Access | Select-Object IdentityReference,AccessControlType,FileSystemRights | Format-Table)",
+      "PowerShell($f = \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\backend\\\\node_modules\\\\.prisma\\\\client\\\\query_engine-windows.dll.node\"; try { [System.IO.File]::Open\\($f, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None\\) | Out-Null; Write-Output \"File is NOT locked\" } catch { Write-Output \"File IS locked: $_\" })",
+      "PowerShell(Stop-Process -Id 30548 -Force)",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\backend\"; $output = npm test -- --passWithNoTests 2>&1; Write-Output $output; Write-Output \"EXIT_CODE: $LASTEXITCODE\")",
+      "PowerShell($count = \\(Get-ChildItem \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\\\\node_modules\" -ErrorAction SilentlyContinue | Measure-Object\\).Count; Write-Output \"Items in node_modules: $count\")",
+      "PowerShell(cmd /c \"dir C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\\\\node_modules\")",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\"; $output = npm install --legacy-peer-deps --no-audit --no-fund 2>&1; Write-Output $output; Write-Output \"EXIT_CODE: $LASTEXITCODE\")",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\"; $output = npx playwright install --with-deps 2>&1; Write-Output $output; Write-Output \"EXIT_CODE: $LASTEXITCODE\")",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\"; $output = npm run test:unit -- --passWithNoTests 2>&1; Write-Output $output; Write-Output \"EXIT_CODE: $LASTEXITCODE\")",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\"; $output = npm run test:integration -- --passWithNoTests 2>&1; Write-Output $output; Write-Output \"EXIT_CODE: $LASTEXITCODE\")",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\"; $output = npm run test:e2e 2>&1; Write-Output $output; Write-Output \"EXIT_CODE: $LASTEXITCODE\")",
+      "PowerShell(cmd /c \"dir C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\\\\playwright-report 2>&1\")",
+      "PowerShell(cmd /c \"dir C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\\\\test-results 2>&1\")",
+      "PowerShell(cmd /c \"dir C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\\\\tests 2>&1\")",
+      "PowerShell(cmd /c \"dir C:\\\\Users\\\\Precision\\\\Desktop\\\\BoostxAI\\\\frontend\\\\tests\\\\e2e 2>&1\")"
     ]
   }
 }

@@ -6,6 +6,7 @@ type Theme = "light" | "dark";
 
 interface ThemeContextType {
   theme: Theme | undefined;
+  setTheme: (t: Theme) => void;
   toggleTheme: () => void;
   mounted: boolean;
 }
@@ -42,22 +43,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const toggleTheme = () => {
-    if (!theme) return;
-    const newTheme = theme === "dark" ? "light" : "dark";
+  const changeTheme = (newTheme: Theme) => {
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
     applyTheme(newTheme);
-
-    // Analytics (PostHog)
     const posthogInstance = (window as any).__PosthogInstance;
     if (posthogInstance?.capture) {
       posthogInstance.capture("theme_toggled", { theme: newTheme });
     }
   };
 
+  const toggleTheme = () => {
+    if (!theme) return;
+    changeTheme(theme === "dark" ? "light" : "dark");
+  };
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, mounted }}>
+    <ThemeContext.Provider value={{ theme, setTheme: changeTheme, toggleTheme, mounted }}>
       {children}
     </ThemeContext.Provider>
   );
