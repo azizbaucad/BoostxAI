@@ -32,6 +32,10 @@ export const metadata: Metadata = {
   creator: "BoostxAI",
   manifest: "/manifest.json",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "BoostxAI" },
+  icons: {
+    icon: "/logo.svg",
+    apple: "/logo.svg",
+  },
 };
 
 export const viewport: Viewport = {
@@ -59,7 +63,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`min-h-full antialiased ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <body className={`min-h-full antialiased overflow-x-hidden ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
         <Providers>
           {children}
           <ToastContainer />

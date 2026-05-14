@@ -2,6 +2,7 @@
   "nav": {
     "dashboard": "Overview",
     "content": "Create content",
+    "contentList": "My content",
     "calendar": "Calendar",
     "analytics": "Analytics",
     "viralPredictor": "Viral Predictor",
@@ -224,7 +225,16 @@
       "scoreEmpty": "Viral score will appear after generation",
       "aiSuggestions": "AI Suggestions",
       "optimizeAll": "Auto-optimize all",
-      "hashtag": "Hashtag"
+      "hashtag": "Hashtag",
+      "emptyState": {
+        "howItWorks": "How it works",
+        "step1Title": "Describe your idea",
+        "step1Desc": "Enter a topic or hook in the field above.",
+        "step2Title": "Generate 3 variants",
+        "step2Desc": "AI creates 3 scored versions of your post in real time.",
+        "step3Title": "Pick & publish",
+        "step3Desc": "Select the best variant and publish in one click."
+      }
     }
   },
   "viralPredictor": {

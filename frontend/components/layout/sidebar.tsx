@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
+  List,
   Sparkles,
   CalendarDays,
   BarChart3,
@@ -50,7 +51,8 @@ export function Sidebar() {
 
   const NAV_ITEMS = [
     { href: "/dashboard", icon: LayoutDashboard, label: t("nav.dashboard") },
-    { href: "/content", icon: Sparkles, label: t("nav.content") },
+    { href: "/content", icon: Sparkles, label: t("nav.content"), exact: true },
+    { href: "/content/list", icon: List, label: t("nav.contentList") },
     { href: "/calendar", icon: CalendarDays, label: t("nav.calendar") },
     { href: "/analytics", icon: BarChart3, label: t("nav.analytics") },
     { href: "/viral-predictor", icon: TrendingUp, label: t("nav.viralPredictor") },
@@ -132,8 +134,10 @@ export function Sidebar() {
             {t("nav.sections.navigation")}
           </p>
         )}
-        {NAV_ITEMS.map(({ href, icon: Icon, label }) => {
-          const active = pathname === href || pathname.startsWith(href + "/");
+        {NAV_ITEMS.map(({ href, icon: Icon, label, exact }) => {
+          const active = exact
+            ? pathname === href
+            : pathname === href || pathname.startsWith(href + "/");
           const content = (
             <Link
               key={href}
@@ -143,7 +147,7 @@ export function Sidebar() {
                 "flex items-center gap-3 px-3 py-2 rounded-[var(--radius-button)] text-xs transition-all duration-150 group relative",
                 active
                   ? "bg-brand-500/10 text-brand-400 border-l-2 border-brand-500 pl-[10px]"
-                  : "text-text-secondary hover:text-text-primary hover:bg-hover-subtle"
+                  : "text-text-secondary hover:text-text-primary hover:bg-[var(--color-sidebar-item-hover,var(--color-hover-subtle))]"
               )}
             >
               <Icon className={cn("h-4 w-4 shrink-0", active ? "text-brand-500" : "")} />
@@ -180,7 +184,7 @@ export function Sidebar() {
                 "flex items-center gap-3 px-3 py-2 rounded-[var(--radius-button)] text-xs transition-all duration-150",
                 active
                   ? "bg-brand-500/10 text-brand-400 border-l-2 border-brand-500 pl-[10px]"
-                  : "text-text-secondary hover:text-text-primary hover:bg-hover-subtle"
+                  : "text-text-secondary hover:text-text-primary hover:bg-[var(--color-sidebar-item-hover,var(--color-hover-subtle))]"
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -306,7 +310,7 @@ export function Sidebar() {
       {/* Mobile drawer — z-[260] so close button is above the overlay */}
       {mobileSidebarOpen && (
         <aside
-          className="fixed inset-y-0 left-0 z-[260] w-72 flex flex-col bg-bg-elevated border-r border-border-base md:hidden"
+          className="fixed inset-y-0 left-0 z-[260] w-72 flex flex-col bg-[var(--color-sidebar-bg,var(--color-bg-elevated))] border-r border-[var(--color-sidebar-border,var(--color-border-base))] md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
@@ -318,7 +322,7 @@ export function Sidebar() {
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden md:flex flex-col h-screen sticky top-0 bg-[var(--color-surface)] border-r border-border-strong transition-[width] duration-200 ease-out shrink-0",
+          "hidden md:flex flex-col h-screen sticky top-0 bg-[var(--color-sidebar-bg,var(--color-surface))] border-r border-[var(--color-sidebar-border,var(--color-border-strong))] transition-[width] duration-200 ease-out shrink-0",
           collapsed ? "w-16" : "w-60"
         )}
       >

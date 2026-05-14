@@ -1,7 +1,13 @@
-import { Controller, Get, Post, Delete, Body, Param, Query, Res, UseGuards, BadRequestException } from "@nestjs/common";
+import { Controller, Get, Post, Delete, Body, Param, Query, Res, UseGuards, BadRequestException, UseInterceptors, UploadedFiles } from "@nestjs/common";
 import { ApiTags, ApiBearerAuth, ApiOperation, ApiQuery } from "@nestjs/swagger";
 import type { Response } from "express";
 import { ContentService } from "./content.service";
+import { CreateContentDto } from "./dto/create-content.dto";
+import { FileFieldsInterceptor } from "@nestjs/platform-express";
+import { diskStorage } from "multer";
+import type { Request } from "express";
+import { extname } from "path";
+
 import { GenerateContentDto } from "./dto/generate-content.dto";
 import { SchedulePostDto } from "./dto/schedule-post.dto";
 import { BulkScheduleDto } from "./dto/bulk-schedule.dto";
@@ -33,12 +39,50 @@ export class ContentController {
     await this.content.generateStream(brandId, dto, res, orgId);
   }
 
+  @Post()
+  @UseInterceptors(
+    FileFieldsInterceptor(
+      [{ name: 'media', maxCount: 12 }],
+      {
+        storage: diskStorage({
+          destination: './uploads',
+          filename: (_req: Request, file: Express.Multer.File, cb: (error: Error | null, filename: string) => void) => {
+            const unique = `${Date.now()}-${Math.round(Math.random() * 1e9)}${extname(file.originalname)}`;
+            cb(null, unique);
+          },
+        }),
+      }
+    )
+  )
+  @ApiOperation({ summary: 'Create content (with optional media & scheduling)' })
+  async create(
+    @Param('brandId') brandId: string,
+    @Body() dto: CreateContentDto,
+    @UploadedFiles() files: { media?: Express.Multer.File[] }
+  ) {
+    const mediaUrls = (files?.media ?? []).map((f) => `/uploads/${f.filename}`);
+    const content = await this.content.createManualContent(brandId, {
+      text: dto.text,
+      type: dto.type,
+      mediaUrls: [...(dto.mediaUrls ?? []), ...mediaUrls],
+      scheduledAt: dto.scheduledAt ? new Date(dto.scheduledAt) : undefined,
+    });
+    return content;
+  }
+
   // ── Static routes MUST precede ":id" — NestJS matches in declaration order ──
 
   @Get()
   @ApiOperation({ summary: "List content for brand" })
-  list(@Param("brandId") brandId: string, @Query("status") status?: string) {
-    return this.content.getContents(brandId, status);
+  list(
+    @Param("brandId") brandId: string,
+    @Query("status") status?: string,
+    @Query("page") page = '1',
+    @Query("pageSize") pageSize = '20',
+  ) {
+    const p = parseInt(page as unknown as string, 10) || 1;
+    const ps = Math.min(parseInt(pageSize as unknown as string, 10) || 20, 100);
+    return this.content.getContents(brandId, status, p, ps);
   }
 
   @Get("calendar")

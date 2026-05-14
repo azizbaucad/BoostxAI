@@ -8,15 +8,15 @@
 @theme {
   /* FONTS */
   --font-display: var(--font-body);
-  --font-body: "Inter", "Poppins", system-ui, sans-serif;
+  --font-body: "Inter", "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
   /* ==================== DARK MODE (Radiant Optimized) ==================== */
-  --color-bg-base: #0B0E14;
-  --color-bg-elevated: #151921;
-  --color-bg-overlay: #0B0E14;
-  --color-bg-subtle: #1C212B;
-  --color-bg-muted: #11141D;
+  --color-bg-base: #182131;
+  --color-bg-elevated: #1F2B40;
+  --color-bg-overlay: #182131;
+  --color-bg-subtle: #25314A;
+  --color-bg-muted: #121926;
 
   /* BORDERS */
   --color-border-base: rgba(255, 255, 255, 0.04);
@@ -58,7 +58,7 @@
   --color-text-secondary: #94A3B8;
   --color-text-tertiary: #64748B;
   --color-text-disabled: #475569;
-  --color-text-inverse: #0B0E14;
+  --color-text-inverse: #182131;
 
   /* VIRAL GRADES (adapté Neon) */
   --color-viral-s: #F59E0B;
@@ -153,8 +153,8 @@
                    radial-gradient(at 100% 0%, rgba(249, 115, 22, 0.15) 0, transparent 50%),
                    radial-gradient(at 50% 100%, rgba(10, 15, 28, 0) 0, var(--color-bg-base) 100%);
 
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-bg: linear-gradient(135deg, rgba(32, 44, 72, 0.88) 0%, rgba(26, 36, 60, 0.92) 100%);
 }
 
 @utility mesh-gradient {
@@ -172,15 +172,23 @@
 
 @utility glass-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 32px -4px rgba(0, 0, 0, 0.55),
+    0 2px 8px -2px rgba(0, 0, 0, 0.40);
 }
 
 @utility glow-hover {
   transition: all 0.3s var(--ease-default);
   &:hover {
-    border-color: rgba(249, 115, 22, 0.3);
-    box-shadow: 0 0 20px rgba(249, 115, 22, 0.1);
+    border-color: rgba(249, 115, 22, 0.25);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 8px 32px -4px rgba(0, 0, 0, 0.50),
+      0 0 24px rgba(249, 115, 22, 0.10);
     transform: translateY(-2px);
   }
 }
@@ -219,41 +227,44 @@ html {
 
 /* ... (le reste du code reste inchangé jusqu'aux light-mode) ... */
 
-/* ─── Light Mode — Neon-inspired (Cool & Ultra Premium) ─────────── */
+/* ─── Light Mode — Fawn (style Claude Console) ─────────────────── */
 .light-mode {
-  /* === Backgrounds (très clairs et froids) === */
-  --color-bg-base: #F8FAFC;
+  /* === Backgrounds — fond fauve chaud, cards blanches dessus === */
+  --color-bg-base: #F7F6F3;
   --color-bg-elevated: #FFFFFF;
-  --color-bg-overlay: #F1F5F9;
-  --color-bg-subtle: #F8FAFC;
-  --color-bg-muted: #F1F4F9;
+  --color-bg-overlay: rgba(247, 246, 243, 0.92);
+  --color-bg-subtle: #F0EFEB;
+  --color-bg-muted: #E8E7E3;
 
-  /* === Borders (très légers) === */
-  --color-border-base: rgba(15, 23, 42, 0.08);
-  --color-border-strong: rgba(15, 23, 42, 0.14);
-  --color-border-focus: rgba(249, 115, 22, 0.4);
+  /* === Borders — warm subtle === */
+  --color-border-base: rgba(0, 0, 0, 0.07);
+  --color-border-strong: rgba(0, 0, 0, 0.10);
+  --color-border-focus: rgba(249, 115, 22, 0.35);
 
-  /* === Text (contraste doux et froid) === */
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #475569;
-  --color-text-tertiary: #64748B;
-  --color-text-disabled: #94A3B8;
-  --color-text-inverse: #F8FAFC;
+  /* === Glass — blanc sur fond fauve === */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 246, 243, 0.98) 100%);
+  --glass-border: rgba(0, 0, 0, 0.08);
 
-  /* === Hover States (très subtils comme Neon) === */
-  --color-hover-overlay: rgba(15, 23, 42, 0.03);
-  --color-hover-subtle: rgba(15, 23, 42, 0.02);
-  --color-hover-micro: rgba(15, 23, 42, 0.01);
+  /* === Text — stone scale (warm, pas cold-slate) === */
+  --color-text-primary: #1C1917;
+  --color-text-secondary: #78716C;
+  --color-text-tertiary: #A8A29E;
+  --color-text-disabled: #D6D3D1;
+  --color-text-inverse: #FFFFFF;
 
-  /* === Brand & Accents (Orange gardé mais mieux équilibré) === */
-  --color-primary: #F97316;           /* Orange plus vif et moderne */
+  /* === Hover States === */
+  --color-hover-overlay: rgba(0, 0, 0, 0.04);
+  --color-hover-subtle: rgba(0, 0, 0, 0.03);
+  --color-hover-micro: rgba(0, 0, 0, 0.015);
+
+  /* === Brand & Accents === */
+  --color-primary: #F97316;
   --color-primary-hover: #EA580C;
-  --color-secondary: #0E7490;         /* Cyan-bleu froid (Neon style) */
+  --color-secondary: #0E7490;
   --color-tertiary: #0369A1;
+  --color-brand-400: #C2410C;
 
-  --color-brand-400: #C2410C;         /* Meilleur contraste */
-
-  /* === Viral Score (refroidi) === */
+  /* === Viral Score === */
   --color-viral-s: #D97706;
   --color-viral-a: #10B981;
   --color-viral-b: #0E7490;
@@ -262,40 +273,74 @@ html {
   --color-viral-f: #EF4444;
 
   /* === Surface System === */
-  --color-surface: #F8FAFC;
-  --color-surface-dim: #F1F5F9;
-  --color-surface-bright: #E6ECF5;
+  --color-surface: #FFFFFF;
+  --color-surface-dim: #F7F6F3;
+  --color-surface-bright: #FFFFFF;
   --color-surface-lowest: #FFFFFF;
-  --color-surface-container: #F8FAFC;
-  --color-surface-high: #E2E8F0;
-  --color-surface-highest: #CBD5E1;
-  --color-on-surface: #0F172A;
+  --color-surface-low: #FAF9F7;
+  --color-surface-container: #FFFFFF;
+  --color-surface-high: #F0EFEB;
+  --color-surface-highest: #E8E7E3;
+  --color-on-surface: #1C1917;
 
-  /* === Shadows — Style Neon (Plat et précis) === */
-  --shadow-xs: none;
-  --shadow-sm: 0 0 0 1px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 0 0 1px rgba(15, 23, 42, 0.12);
-  --shadow-lg: 0 0 0 1px rgba(15, 23, 42, 0.14);
-  --shadow-xl: 0 0 0 1px rgba(15, 23, 42, 0.16);
+  /* === Shadows — anneau subtil + blur doux (elevation cards) === */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.09), 0 8px 16px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.04);
 
-  /* Glows supprimés */
   --shadow-glow-amber: none;
   --shadow-glow-blue:  none;
   --shadow-glow-green: none;
 
+  /* === Sidebar — légèrement plus foncé que la page === */
+  --color-sidebar-bg: #EEECEA;
+  --color-sidebar-border: rgba(0, 0, 0, 0.07);
+  --color-sidebar-item-hover: rgba(0, 0, 0, 0.05);
+  --color-sidebar-item-active: rgba(0, 0, 0, 0.08);
+
   color-scheme: light;
 }
 
-/* Scrollbar style Neon */
+/* Glass card — override pour light mode (blanc propre, shadows douces) */
+.light-mode .glass-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 4px 16px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.light-mode .glow-hover:hover {
+  border-color: rgba(249, 115, 22, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(249, 115, 22, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Gradient Radiant top-right — version light (Pastel Mesh) */
+.light-mode .radiant-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 85% -5%, rgba(249, 115, 22, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 98% 10%, rgba(168, 85, 247, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 75% 0%, rgba(34, 211, 238, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 25% at 90% 20%, rgba(236, 72, 153, 0.06) 0%, transparent 55%);
+}
+
+/* Scrollbar */
 .light-mode ::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.09);
+  background: rgba(0, 0, 0, 0.09);
   border-radius: 9999px;
 }
 .light-mode ::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 23, 42, 0.16);
+  background: rgba(0, 0, 0, 0.16);
 }
 
-/* Gradients plus froids et modernes */
+/* Gradients */
 .light-mode .gradient-brand {
   background: linear-gradient(135deg, #F97316 0%, #FB923C 50%, #F59E0B 100%);
 }
@@ -362,18 +407,21 @@ select:focus-visible {
 
 /* ─── Dark Mode — Radiant Supreme (Cascading Overrides) ─────────── */
 .dark-mode, [data-theme="dark"] {
-  --color-bg-base: #0B0E14;
-  --color-bg-elevated: #151921;
-  --color-bg-overlay: #0B0E14;
-  --color-bg-subtle: #1C212B;
-  --color-bg-muted: #11141D;
+  --color-bg-base: #182131;
+  --color-bg-elevated: #1F2B40;
+  --color-bg-overlay: rgba(24, 33, 49, 0.85);
+  --color-bg-subtle: #25314A;
+  --color-bg-muted: #121926;
 
   --color-text-primary: #F8FAFC;
   --color-text-secondary: #94A3B8;
   --color-text-tertiary: #64748B;
-  
-  --color-border-base: rgba(255, 255, 255, 0.04);
-  --color-border-strong: rgba(255, 255, 255, 0.08);
+
+  --color-border-base: rgba(255, 255, 255, 0.07);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+
+  --glass-bg: linear-gradient(135deg, rgba(32, 44, 72, 0.88) 0%, rgba(26, 36, 60, 0.92) 100%);
+  --glass-border: rgba(255, 255, 255, 0.12);
 
   color-scheme: dark;
 }

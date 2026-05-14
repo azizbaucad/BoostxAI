@@ -2,6 +2,8 @@ import { initSentry } from "./monitoring/sentry.config";
 initSentry(); // must be called before any other import
 
 import { NestFactory } from "@nestjs/core";
+import { NestExpressApplication } from "@nestjs/platform-express";
+import { join } from "path";
 import { ValidationPipe, VersioningType } from "@nestjs/common";
 import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
 import { ConfigService } from "@nestjs/config";
@@ -101,6 +103,19 @@ async function bootstrap() {
   trpcRouter.applyMiddleware(app.getHttpAdapter().getInstance());
 
   const port = config.get<number>("PORT", 3001);
+
+  // Ensure uploads directory exists and serve uploaded media files from /uploads
+  try {
+    const fs = await import('fs');
+    const uploadsDir = join(process.cwd(), 'uploads');
+    if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+    (app as unknown as NestExpressApplication).useStaticAssets(uploadsDir, {
+      prefix: '/uploads/',
+    });
+  } catch (e) {
+    // ignore if not running as express-backed app
+  }
+
   await app.listen(port);
 
   const logger = app.get(WINSTON_MODULE_NEST_PROVIDER);

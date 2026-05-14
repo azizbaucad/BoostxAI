@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useTranslation } from "react-i18next";
+import { useBrandStore } from "@/store/brand";
 import { ViralScoreMeter } from "@/components/ui/viral-score-meter";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,8 @@ export default function ViralPredictorPage() {
   const [content, setContent] = useState("");
   const [score, setScore] = useState<number | null>(null);
   const [isPending, startTransition] = useTransition();
-  const [brand, setBrand] = useState('Djamo');
+  const { brands, activeBrand } = useBrandStore();
+  const [brand, setBrand] = useState(() => activeBrand?.name ?? brands[0]?.name ?? '');
   const [language, setLanguage] = useState('en');
 
   const SUGGESTIONS = [
@@ -74,9 +76,9 @@ export default function ViralPredictorPage() {
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs text-text-tertiary">{t("viralPredictor.brandLabel")}</span>
                     <select value={brand} onChange={(e) => setBrand(e.target.value)} className="input bg-bg-subtle border border-border-strong rounded px-2 py-1 text-sm text-text-primary">
-                      <option>Djamo</option>
-                      <option>Orange Sénégal</option>
-                      <option>Thunes</option>
+                      {brands.map((b) => (
+                        <option key={b.id} value={b.name}>{b.name}</option>
+                      ))}
                     </select>
                   </div>
                   <div className="flex items-center gap-1.5">

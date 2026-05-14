@@ -34,6 +34,7 @@ import { AdminModule } from "./modules/admin/admin.module";
 import { XAccountsModule } from "./modules/x-accounts/x-accounts.module";
 import { OutboundWebhooksModule } from "./modules/outbound-webhooks/outbound-webhooks.module";
 import { ReferralModule } from "./modules/referral/referral.module";
+import { UploadsModule } from "./modules/uploads/uploads.module";
 import { OrganizationsModule } from "./modules/organizations/organizations.module";
 
 @Module({
@@ -109,6 +110,7 @@ import { OrganizationsModule } from "./modules/organizations/organizations.modul
     XAccountsModule,
     OutboundWebhooksModule,
     ReferralModule,
+    UploadsModule,
 
     // Realtime WebSocket
     RealtimeModule,

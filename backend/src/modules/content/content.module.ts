@@ -6,6 +6,7 @@ import { ContentGenerationProcessor } from "./content.processor";
 import { WorkflowService } from "./workflow.service";
 import { WorkflowController } from "./workflow.controller";
 import { BrandModule } from "../brand/brand.module";
+import { PublisherModule } from "../publisher/publisher.module";
 import { ViralScoreModule } from "../viral-score/viral-score.module";
 import { BrandSafetyModule } from "../../ai/brand-safety/brand-safety.module";
 import { RealtimeModule } from "../../realtime/realtime.module";
@@ -18,6 +19,7 @@ import { CreditGuard } from "../billing/credit-guard.service";
     ViralScoreModule,
     BrandSafetyModule,
     RealtimeModule,
+    PublisherModule,
   ],
   controllers: [ContentController, WorkflowController],
   providers: [ContentService, ContentGenerationProcessor, WorkflowService, CreditGuard],

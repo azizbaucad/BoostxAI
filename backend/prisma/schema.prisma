@@ -2,6 +2,8 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// migration locked: this repo includes a SQL migration file in prisma/migrations/20260514_add_media_thumbs/migration.sql
+
 datasource db {
   provider  = "postgresql"
   url       = env("NEON_DATABASE_URL")
@@ -288,6 +290,7 @@ model Content {
 
   hashtags  String[]
   mediaUrls String[]
+  mediaThumbUrls String[]
 
   viralScore  Int?
   safetyLevel BrandSafetyLevel?

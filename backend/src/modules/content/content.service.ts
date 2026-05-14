@@ -1,4 +1,4 @@
-import { Injectable, Logger, NotFoundException, ServiceUnavailableException, BadRequestException } from "@nestjs/common";
+import { Injectable, Logger, NotFoundException, ServiceUnavailableException, BadRequestException, Inject } from "@nestjs/common";
 import { InjectQueue } from "@nestjs/bull";
 import type { Queue } from "bull";
 import Anthropic from "@anthropic-ai/sdk";
@@ -12,6 +12,7 @@ import { contentOrchestrator } from "../../ai/agents/content-orchestrator";
 import type { GenerateContentDto } from "./dto/generate-content.dto";
 import type { BulkScheduleDto } from "./dto/bulk-schedule.dto";
 import type { Response } from "express";
+import { PublisherService } from "../publisher/publisher.service";
 
 @Injectable()
 export class ContentService {
@@ -25,7 +26,8 @@ export class ContentService {
     private readonly brandSafety: BrandSafetyService,
     private readonly config: ConfigService,
     private readonly posthog: PostHogService,
-    @InjectQueue("content-generation") private readonly queue: Queue
+   @InjectQueue("content-generation") private readonly queue: Queue,
+   private readonly publisher: PublisherService,
   ) {
     this.anthropic = new Anthropic({ apiKey: config.get("ANTHROPIC_API_KEY") });
   }
@@ -242,11 +244,14 @@ export class ContentService {
     }
   }
 
-  async getContents(brandId: string, status?: string) {
-    return this.prisma.content.findMany({
-      where: { brandId, ...(status ? { status: status as never } : {}) },
+  async getContents(brandId: string, status?: string, page = 1, pageSize = 20) {
+    const where = { brandId, ...(status ? { status: status as never } : {}) };
+    const total = await this.prisma.content.count({ where });
+    const items = await this.prisma.content.findMany({
+      where,
       orderBy: { createdAt: "desc" },
-      take: 50,
+      skip: (page - 1) * pageSize,
+      take: pageSize,
       select: {
         id: true,
         type: true,
@@ -254,12 +259,16 @@ export class ContentService {
         finalText: true,
         viralScore: true,
         safetyLevel: true,
-        scheduledPost: { select: { scheduledAt: true } },
+        mediaUrls: true,
+        mediaThumbUrls: true,
+        scheduledAt: true,
         createdAt: true,
         publishedAt: true,
         xPostUrl: true,
       },
     });
+
+    return { total, page, pageSize, items };
   }
 
   async getContent(contentId: string, brandId: string) {
@@ -454,5 +463,44 @@ export class ContentService {
     if (dto.includeHashtags) parts.push("Inclure des hashtags pertinents.");
     if (dto.includeEmojis !== false) parts.push("Utilise des emojis de façon modérée et pertinente.");
     return parts.join("\n");
+  }
+
+  // Create content manually (from UI) with optional mediaUrls, thumbnails and scheduling
+  async createManualContent(
+    brandId: string,
+    opts: { text: string; type?: "TWEET" | "THREAD" | "REPLY" | "QUOTE"; mediaUrls?: string[]; mediaThumbUrls?: string[]; scheduledAt?: Date }
+  ) {
+    const content = await this.prisma.content.create({
+      data: {
+        brandId,
+        type: opts.type ?? "TWEET",
+        status: opts.scheduledAt ? "SCHEDULED" : "READY",
+        finalText: opts.text,
+        mediaUrls: opts.mediaUrls ?? [],
+        // store thumbnails if any
+        mediaThumbUrls: opts.mediaThumbUrls ?? [],
+        scheduledAt: opts.scheduledAt,
+        generatedAt: new Date(),
+      },
+    });
+
+    if (opts.scheduledAt) {
+      await this.schedulePost(content.id, brandId, opts.scheduledAt);
+      return content;
+    }
+
+    // Publish immediately (best-effort)
+    try {
+      if (content.type === "THREAD") {
+        await this.publisher.publishThread(content.id, brandId);
+      } else {
+        await this.publisher.publishTweet(content.id, brandId);
+      }
+    } catch (err) {
+      this.logger.warn(`Immediate publish failed for content ${content.id}: ${err instanceof Error ? err.message : 'unknown'}`);
+      // leave content status as READY or set FAILED depending on failure
+    }
+
+    return content;
   }
 }

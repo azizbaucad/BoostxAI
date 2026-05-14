@@ -1,5 +1,6 @@
 'use client';
 
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
 import { MetricCard } from "@/components/ui/metric-card";
@@ -13,7 +14,7 @@ import { CheckCircle2, Clock, MessageCircleQuestion, PenLine, TrendingUp } from 
 
 const TOP_POSTS = [
   {
-    text: "Your money, your rules. With Djamo, manage your finances like never before. 🇸🇳",
+    text: "Your money, your rules. Take control of your finances like never before. 🚀",
     impressions: 48_200,
     score: 92,
   },
@@ -23,7 +24,7 @@ const TOP_POSTS = [
     score: 84,
   },
   {
-    text: "How Djamo is revolutionising financial management in Senegal.",
+    text: "How we are revolutionising financial management across Africa.",
     impressions: 28_100,
     score: 79,
   },
@@ -58,6 +59,7 @@ export default function DashboardPage() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.split('-')[0] || 'fr';
   const router = useRouter();
+  const [activeChart, setActiveChart] = useState<"impressions" | "reach" | "followers">("impressions");
 
   const metrics = [
     {
@@ -113,18 +115,27 @@ export default function DashboardPage() {
               {t('dashboard.performance')}
             </CardTitle>
             <div className="flex gap-1">
-              {[t('analytics.metrics.impressions'), 'Reach', t('analytics.metrics.followers')].map((tab) => (
+              {[
+                { key: 'impressions' as const, label: t('analytics.metrics.impressions') },
+                { key: 'reach' as const, label: 'Reach' },
+                { key: 'followers' as const, label: t('analytics.metrics.followers') }
+              ].map((tab) => (
                 <button
-                  key={tab}
-                  className="text-xs text-text-secondary hover:text-text-primary px-2 py-1 rounded hover:bg-hover-overlay transition-colors"
+                  key={tab.key}
+                  onClick={() => setActiveChart(tab.key)}
+                  className={`cursor-pointer text-xs px-2 py-1 rounded transition-colors ${
+                    activeChart === tab.key
+                      ? "text-brand-500 font-medium bg-brand-500/10"
+                      : "text-text-secondary hover:text-text-primary hover:bg-hover-overlay"
+                  }`}
                 >
-                  {tab}
+                  {tab.label}
                 </button>
               ))}
             </div>
           </CardHeader>
           <CardContent>
-            <AnalyticsChart active="impressions" />
+            <AnalyticsChart active={activeChart} />
           </CardContent>
         </Card>
 
@@ -141,7 +152,7 @@ export default function DashboardPage() {
                 <p className="text-lg font-medium">Aucune activité récente.</p>
                 <p className="text-sm mt-2">Créez votre premier post pour voir l'activité ici.</p>
                 <div className="mt-4">
-                  <Button variant="primary" size="sm" onClick={() => router.push('/dashboard/content')}>Créer du contenu</Button>
+                  <Button variant="primary" size="sm" className="cursor-pointer" onClick={() => router.push('/dashboard/content')}>Créer du contenu</Button>
                 </div>
               </div>
             ) : (
@@ -183,7 +194,7 @@ export default function DashboardPage() {
           <CardContent>
             <div className="space-y-3">
               {TOP_POSTS.map((post, i) => (
-                <div key={i} className="flex items-start gap-3 p-3 rounded-lg hover:bg-hover-micro transition-colors">
+                <div key={i} className="cursor-pointer flex items-start gap-3 p-3 rounded-lg hover:bg-hover-micro transition-colors">
                   <span className="text-xs font-mono text-text-disabled w-4 shrink-0 mt-0.5">{i + 1}.</span>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-text-primary line-clamp-2">{post.text}</p>
@@ -199,7 +210,7 @@ export default function DashboardPage() {
                   </Badge>
                 </div>
               ))}
-              <Button variant="ghost" size="sm" className="w-full mt-2">
+              <Button variant="ghost" size="sm" className="cursor-pointer w-full mt-2">
                 {t('dashboard.topPosts.seeAll')}
               </Button>
             </div>

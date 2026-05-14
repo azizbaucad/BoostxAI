@@ -2,6 +2,7 @@
   "nav": {
     "dashboard": "Vue d'ensemble",
     "content": "Créer du contenu",
+    "contentList": "Mes contenus",
     "calendar": "Calendrier",
     "analytics": "Analytics",
     "viralPredictor": "Viral Predictor",
@@ -224,7 +225,16 @@
       "scoreEmpty": "Le score viral apparaîtra après génération",
       "aiSuggestions": "Suggestions IA",
       "optimizeAll": "Tout optimiser automatiquement",
-      "hashtag": "Hashtag"
+      "hashtag": "Hashtag",
+      "emptyState": {
+        "howItWorks": "Comment ça marche",
+        "step1Title": "Décrivez votre idée",
+        "step1Desc": "Entrez un sujet ou une accroche dans le champ ci-dessus.",
+        "step2Title": "Générez 3 variantes",
+        "step2Desc": "L'IA crée 3 versions de votre post, scorées en temps réel.",
+        "step3Title": "Choisissez & publiez",
+        "step3Desc": "Sélectionnez la meilleure variante et publiez en un clic."
+      }
     }
   },
   "viralPredictor": {

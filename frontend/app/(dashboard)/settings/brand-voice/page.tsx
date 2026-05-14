@@ -6,11 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Plus, RefreshCw, Settings, X } from "lucide-react";
 import { toast } from "@/store/toast";
+import { useBrandStore } from "@/store/brand";
 
 const TONE_OPTIONS = ["Professionnel", "Décontracté", "Bold", "Éducatif"];
 const DEFAULT_VALUES = ["Innovation", "Confiance", "Accessibilité"];
 const DEFAULT_AVOID = ["Politique", "Concurrents nommément"];
-const DEFAULT_KEYWORDS = ["Djamo", "Fintech", "Sénégal", "Afrique"];
+const DEFAULT_KEYWORDS = ["Fintech", "Afrique", "Innovation"];
 
 function TagList({
   tags,
@@ -79,6 +80,7 @@ function TagList({
 }
 
 export default function BrandVoicePage() {
+  const { activeBrand } = useBrandStore();
   const [tone, setTone] = useState("Professionnel");
   const [formality, setFormality] = useState(40);
   const [values, setValues] = useState(DEFAULT_VALUES);
@@ -95,7 +97,7 @@ export default function BrandVoicePage() {
           Configuration Voix de Marque
         </h1>
         <p className="text-text-secondary text-sm mt-1">
-          Définissez la personnalité de Djamo pour une génération IA parfaitement alignée.
+          Définissez la personnalité de {activeBrand?.name ?? 'votre marque'} pour une génération IA parfaitement alignée.
         </p>
       </div>
 

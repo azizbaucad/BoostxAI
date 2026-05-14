@@ -14,7 +14,7 @@ import { toast } from "@/store/toast";
 const TOP_POSTS = [
   { rank: 1, text: "Votre argent, vos règles…", impressions: 48_200, engagement: "7.3%", score: 92, type: "Post" },
   { rank: 2, text: "Fintech en Afrique 🚀...", impressions: 31_700, engagement: "5.1%", score: 84, type: "Thread" },
-  { rank: 3, text: "Comment Djamo révolutionne...", impressions: 28_100, engagement: "4.8%", score: 79, type: "Post" },
+  { rank: 3, text: "Comment notre app révolutionne...", impressions: 28_100, engagement: "4.8%", score: 79, type: "Post" },
   { rank: 4, text: "3 conseils pour gérer son budget...", impressions: 19_400, engagement: "6.2%", score: 71, type: "Thread" },
   { rank: 5, text: "La fintech africaine en 2026...", impressions: 14_800, engagement: "3.9%", score: 65, type: "Carrousel" },
 ];
@@ -120,7 +120,7 @@ export default function AnalyticsPage() {
             <BarChart3 className="h-6 w-6 text-brand-400" />
             {t("analytics.title")}
           </h1>
-          <p className="text-text-secondary text-sm mt-1">Djamo · {lang === 'en' ? 'Week of May 5–11, 2026' : 'Semaine du 5 au 11 mai 2026'}</p>
+          <p className="text-text-secondary text-sm mt-1">{activeBrand?.name ?? 'My Brand'} · {lang === 'en' ? 'Week of May 5–11, 2026' : 'Semaine du 5 au 11 mai 2026'}</p>
         </div>
         <div className="flex items-center gap-2">
           <div className="flex bg-bg-subtle border border-border-strong rounded-lg p-1 gap-1">

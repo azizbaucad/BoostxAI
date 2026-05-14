@@ -13,11 +13,11 @@ import { AtSign, Building2, CheckCircle2, CircleDollarSign, Globe, Plus, Setting
 const INITIAL_BRANDS = [
   {
     id: "1",
-    name: "Djamo",
-    handle: "@DjamoApp",
-    sector: "Fintech",
-    plan: "Growth",
-    credits: 847,
+    name: "My Brand",
+    handle: "@mybrand",
+    sector: "—",
+    plan: "Starter",
+    credits: 0,
     active: true,
     connected: true,
     color: "#F97316",

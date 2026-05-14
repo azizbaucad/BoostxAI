@@ -17,10 +17,10 @@ interface BrandState {
 
 const DEFAULT_BRAND: Brand = {
   id: "1",
-  name: "Djamo",
-  handle: "@DjamoApp",
-  plan: "Growth Plan",
-  credits: 847,
+  name: "My Brand",
+  handle: "@mybrand",
+  plan: "Starter",
+  credits: 0,
 };
 
 export const useBrandStore = create<BrandState>((set) => ({

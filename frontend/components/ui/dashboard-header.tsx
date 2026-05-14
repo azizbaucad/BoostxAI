@@ -37,7 +37,7 @@ export function DashboardHeader() {
       <div className="flex items-center gap-2">
         <button
           onClick={() => setCommandPaletteOpen(true)}
-          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-button)] bg-bg-subtle border border-border-base text-xs text-text-tertiary hover:text-text-secondary hover:border-border-strong transition-colors"
+          className="cursor-pointer hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-button)] bg-bg-subtle border border-border-base text-xs text-text-tertiary hover:text-text-secondary hover:border-border-strong transition-colors"
         >
           <Search className="h-3.5 w-3.5" />
           Quick actions…
@@ -47,7 +47,7 @@ export function DashboardHeader() {
         <Button
           variant="primary"
           size="sm"
-          className="gap-2 shrink-0 whitespace-nowrap"
+          className="cursor-pointer gap-2 shrink-0 whitespace-nowrap"
           onClick={() => {
             toast({ variant: "ai", title: "AI Editor open", description: "Create your next viral post." });
             router.push("/content");
@@ -66,7 +66,7 @@ export function AIInsightButton({ label }: { label: string }) {
     <Button
       variant="accent"
       size="sm"
-      className="w-full gap-1"
+      className="cursor-pointer w-full gap-1"
       onClick={() =>
         toast({
           variant: "ai",
